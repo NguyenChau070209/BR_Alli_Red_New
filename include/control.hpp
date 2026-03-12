@@ -1,0 +1,15 @@
+
+#pragma once
+#include "main.h"
+#include "lemlib/api.hpp"
+#include "api.h"
+#include "pros/imu.hpp"
+#include "pros/motors.hpp"
+#include "pros/rotation.hpp"
+#include "pros/adi.hpp"
+#include "lemlib/chassis/chassis.hpp"
+
+
+void calibrate_pe();
+void control_screen();
+void brain_screen();
