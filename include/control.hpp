@@ -13,3 +13,6 @@
 void calibrate_pe();
 void control_screen();
 void brain_screen();
+
+extern int selection;
+extern int autonSelection;

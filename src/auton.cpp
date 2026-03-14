@@ -19,11 +19,8 @@
 
 
 void pid_test(){
-  
-    chassis.moveToPoint(0, 30, 1000, {true, 127, 63});
-    chassis.turnToHeading(90, 500);
-    chassis.turnToHeading(0, 500);
-    chassis.moveToPoint(0, 0, 1000, {false, 127, 63} );
+  chassis.turnToHeading(90, 500);
+
 }
 
 

@@ -67,15 +67,15 @@ lemlib::ControllerSettings linearController(
 
 // angular motion controller
 lemlib::ControllerSettings angularController(
-    1.9, // proportional gain (kP)
-    0.0003, // integral gain (kI)
-    3, // derivative gain (kD)
-    3, // anti windup
+    1.3, // proportional gain (kP)
+    0.0001, // integral gain (kI)
+    10, // derivative gain (kD)
+    3, // anti windups
     1, // small error range, in degrees
-    40, // small error range timeout, in milliseconds
-    2, // large error range, in degrees
-    80, // large error range timeout, in milliseconds
-    0 // maximum acceleration (slew)
+    100, // small error range timeout, in milliseconds
+    3, // large error range, in degrees
+    300, // large error range timeout, in milliseconds
+    3 // maximum acceleration (slew)
 );
 
 

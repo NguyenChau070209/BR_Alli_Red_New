@@ -43,7 +43,9 @@ void on_center_button() {
 void initialize() {
 	
 	pros::lcd::initialize(); // initialize brain screen
-    calibrate_pe();
+    //calibrate_pe();
+    chassis.calibrate();
+    controller.rumble(".");
 
 
 }
@@ -53,12 +55,14 @@ void initialize() {
  * the VEX Competition Switch, following either autonomous or opcontrol. When
  * the robot is enabled, this task will exit.
  */
-void disabled() {
 
+ 
+
+void disabled() {
+/*
     control_screen();
     brain_screen();
-    int selection = 0;
-    int autonSelection = -1;
+
 
     while(true) {
         if(controller.get_digital(pros::E_CONTROLLER_DIGITAL_UP)) {
@@ -82,7 +86,7 @@ void disabled() {
         }
         pros::delay(100);
     }
-
+*/
 
 }
 
@@ -108,21 +112,21 @@ void competition_initialize() {}
  * will be stopped. Re-enabling the robot will restart the task, not re-start it
  * from where it left off.
  */
-void autonomous() {}
+void autonomous() {
+/** 
+ if(autonSelection == 0) {
+        // Code Left
+    } else if(autonSelection == 1) {
+        // Code Right
+    } else if(autonSelection == 2) {
+        // Code Skills
+    } else if(autonSelection == 3) {
+        // Code Defensive
+    }
+    controller.clear();
+    controller.print(0, 0, "Good luck Driver"); */
+}
 
-/**
- * Runs the operator control code. This function will be started in its own task
- * with the default priority and stack size whenever the robot is enabled via
- * the Field Management System or the VEX Competition Switch in the operator
- * control mode.
- *
- * If no competition control is connected, this function will run immediately
- * following initialize().
- *
- * If the robot is disabled or communications is lost, the
- * operator control task will be stopped. Re-enabling the robot will restart the
- * task, not resume it from where it left off.
- */
 void opcontrol() {
 	
  // controller
@@ -135,7 +139,7 @@ void opcontrol() {
         chassis.arcade(leftY, rightX);
         // delay to save resources
         pros::delay(10);
-
+        controller.print(1, 0, "theta: %2.f", imu.get_heading());
 		//button
 		motorgr_con();
 		intake_con();
@@ -143,8 +147,9 @@ void opcontrol() {
 		goal_con();
 		load_con();
 
-		if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_DOWN)) {
+		if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_UP)) {
 			chassis.setPose(0,0,0);
+            //controller.print("Error: %f \n", chassis.getError());
 			pid_test();
 		
 		}
