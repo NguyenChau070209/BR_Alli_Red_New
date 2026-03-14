@@ -30,7 +30,7 @@ pros::MotorGroup rightMotors({14, 15, 16}, pros::MotorGearset::blue); // right m
 // drivetrain settings
 lemlib::Drivetrain drivetrain(&leftMotors, // left motor group
                               &rightMotors, // right motor group
-                              13.58268, // 34.5cm track width
+                              13.58, // 34.5cm track width
                               lemlib::Omniwheel::NEW_325, // using new 3.25" omnis
                               600, // drivetrain rpm is 360
                               2 // horizontal drift is 2. If we had traction wheels, it would have been 8
@@ -54,28 +54,28 @@ lemlib::TrackingWheel vertical(&verticalEnc, lemlib::Omniwheel::NEW_2, -0.19685)
 
 // lateral motion controller
 lemlib::ControllerSettings linearController(
-    2.8,      // kP
-    0.0005,   // kI
-    2,      // kD
-    5,        // anti-windup
-    0.8,        // small error range (in)
-    30,       // small error timeout (ms)
+    6,      // kP
+    0,   // kI
+    10,      // kD
+    3,        // anti-windup
+    1,        // small error range (in)
+    50,       // small error timeout (ms)
     3,        // large error range (in)
-    60,      // large error timeout (ms)
-    35        // max acceleration (slew)
+    300,      // large error timeout (ms)
+    20        // max acceleration (slew)
 );
 
 // angular motion controller
 lemlib::ControllerSettings angularController(
-    1.9, // proportional gain (kP)
-    0.0003, // integral gain (kI)
-    3, // derivative gain (kD)
-    3, // anti windup
+    1.39, // proportional gain (kP)
+    0, // integral gain (kI)
+    14, // derivative gain (kD)
+    3, // anti windups
     1, // small error range, in degrees
-    40, // small error range timeout, in milliseconds
-    2, // large error range, in degrees
-    80, // large error range timeout, in milliseconds
-    0 // maximum acceleration (slew)
+    100, // small error range timeout, in milliseconds
+    3, // large error range, in degrees
+    350, // large error range timeout, in milliseconds
+    3 // maximum acceleration (slew)
 );
 
 
@@ -115,9 +115,10 @@ lemlib::Chassis chassis(drivetrain, // drivetrain settings
 );
 
 
-// digitalout
+// digitalout 
 pros::adi::DigitalOut arm('F');
 pros::adi::DigitalOut intake('G');
 pros::adi::DigitalOut goal('E');
 pros::adi::DigitalOut load('D');
+pros::adi::DigitalOut descore('H');
 

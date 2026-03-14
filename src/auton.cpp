@@ -11,6 +11,8 @@
 #include "main.h"
 #include "auton.hpp"
 #include "control.hpp"
+#include "pros/rtos.h"
+#include "pros/rtos.hpp"
 #include "robo_config.hpp"
 #include "lemlib/api.hpp"
 #include "api.h"
@@ -19,13 +21,56 @@
 
 
 void pid_test(){
-  
-    chassis.moveToPoint(0, 30, 1000, {true, 127, 63});
-    chassis.turnToHeading(90, 500);
-    chassis.turnToHeading(0, 500);
-    chassis.moveToPoint(0, 0, 1000, {false, 127, 63} );
+ /*/ chassis.turnToHeading(90, 1000);
+  pros::delay(2000);
+  chassis.turnToHeading(0, 1000);*/
+
+  chassis.moveToPoint(0, 20, 700);
+  chassis.turnToPoint(20, 20, 700);
+
+  chassis.moveToPoint(20, 20, 700);
+  chassis.turnToPoint(20, 0, 700);
+
+  chassis.moveToPoint(20, 0, 700);
+  chassis.turnToPoint(0, 0, 700);
+
+  chassis.moveToPoint(0, 0, 700);
+  chassis.turnToPoint(0, 20, 700);
+
+
+
+  pros::delay(20);
+
+
 }
 
+void left_7blocks(){
+
+intake.set_value(true);
+arm.set_value(true);
+goal.set_value(true);
+
+chassis.setPose(-50,10,90);
+
+gproll.move(-127);
+chassis.turnToPoint(-24, 22, 700);
+chassis.moveToPoint(-23, 22, 700);                                                    
+
+chassis.turnToPoint(-37, 35, 700);
+chassis.moveToPoint(-46, 44,1000); 
+load.set_value(true);
+chassis.turnToPoint(-57,44, 700);
+chassis.moveToPoint(-72,44, 1500, {true, 90, 60} );
+
+pros::delay(1500);
+chassis.moveToPoint(-28,44, 1500, {false, 100}); 
+pros::delay(200);
+arm.set_value(false);
+ 
+pros::delay(5000);
+
+
+}
 
 //CONTROLLER - driving
 
@@ -115,10 +160,10 @@ void intake_con(){
     }
     lastY = currentY;
     if (iiii % 2 == 0) {
-     intake.set_value(false);
+     descore.set_value(false);
      //rolldown.setVelocity(50, percent);
     } else {
-     intake.set_value(true);  
+     descore.set_value(true);  
      //rolldown.setVelocity(100, percent);         
     }
 

@@ -16,7 +16,7 @@
 //chasiss
 extern pros::Controller controller;
 extern pros::Motor left_motors;
-extern pros::Motor right_motors;
+extern pros::Motor right_motors; 
 
 //sensor
 extern pros::Rotation verticalEnc;
@@ -30,6 +30,7 @@ extern pros::adi::DigitalOut arm;
 extern pros::adi::DigitalOut intake;
 extern pros::adi::DigitalOut goal;
 extern pros::adi::DigitalOut load;
+extern pros::adi::DigitalOut descore;
 
 extern lemlib::Chassis chassis;
 
