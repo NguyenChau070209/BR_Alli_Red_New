@@ -139,8 +139,8 @@ void opcontrol() {
     int ii;
     bool lastRight=false;
 
-    int iiii = 0;
-    bool lastY = true;
+    int iiii;
+    bool lastY = false;
  // controller
     // loop to continuously update motors
     while (true) {
