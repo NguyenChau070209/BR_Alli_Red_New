@@ -12,7 +12,7 @@
 #include "main.h"
 #include "auton.hpp"
 #include "pros/rtos.h"
-#include "pros/rtos.hpp"
+#include "pros/rtos.h"
 #include "robo_config.hpp"
 #include "lemlib/api.hpp"
 #include "api.h"
@@ -22,11 +22,15 @@
 
 
 
-void pid_test();
-void left_7blocks();
+extern void pid_test();
+extern void left_7blocks();
 
-void motorgr_con();
-void intake_con();
-void arm_con();
-void goal_con();
-void load_con();
+extern void motorgr_con();
+extern void intake_con();
+extern void arm_con();
+extern void goal_con();
+extern void load_con();
+
+
+
+

@@ -1,4 +1,3 @@
-
 #include "lemlib/chassis/chassis.hpp"
 #include "pros/imu.hpp"
 #include "pros/motor_group.hpp"
@@ -7,7 +6,6 @@
 #include "pros/misc.hpp"
 #include "pros/adi.hpp"
 #include "pros/misc.h"
-
 #include "main.h"
 #include "auton.hpp"
 #include "pros/rtos.hpp"
