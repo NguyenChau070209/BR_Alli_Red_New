@@ -1,4 +1,5 @@
 #include "lemlib/chassis/chassis.hpp"
+#include "liblvgl/widgets/chart/lv_chart.h"
 #include "pros/imu.hpp"
 #include "pros/motor_group.hpp"
 #include "pros/motors.hpp"
@@ -73,10 +74,36 @@ pros::delay(200);
 load.set_value(false); //load
 pros::delay(650);
 load.set_value(true); //load
+pros::delay(500);
 chassis.waitUntilDone();
 
-chassis.moveToPose(-36, 35, 90, 900, {.forwards =false, .lead = 0.3, .maxSpeed = 100, .minSpeed=0 });
-chassis.moveToPose(-47, 46, 268, 700, {.forwards =true, .lead = 0.2, .maxSpeed = 100, .minSpeed=0 });
+//chassis.moveToPose(-36, 35, 90, 900, {.forwards =false, .lead = 0.3, .maxSpeed = 100, .minSpeed=0 });
+
+chassis.moveToPoint(-28, 39, 900, {false, 100, 0});
+chassis.turnToPoint(-36, 46, 300, {true, AngularDirection::CW_CLOCKWISE });
+chassis.moveToPose(-53, 53, 270, 1100, {.forwards =true, .lead = 0.4, .maxSpeed = 120, .minSpeed=0 });
+
+      //* LOAD //
+chassis.moveToPose(-72, 50, 270, 1400, {.forwards =true, .lead = 0.1, .maxSpeed = 110, .minSpeed=0 });
+/*chassis.turnToPoint(-57,44, 500);
+chassis.moveToPoint(-67,44, 1000, {true, 70, 0} ); // LOAD */
+pros::delay(300);
+
+
+    //*   LONG GOAL //
+chassis.moveToPoint(-28,52, 1000, {false, 70}); 
+pros::delay(200);
+chassis.waitUntilDone();
+arm.set_value(false);  
+
+pros::delay(2500);
+chassis.moveToPoint(-33, 52, 700, {true}, true);
+arm.set_value(true);
+chassis.waitUntilDone();
+
+chassis.moveToPoint(-28, 52, 700);
+
+
 
 /*
    //*   LOAD     //
