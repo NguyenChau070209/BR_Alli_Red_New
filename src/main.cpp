@@ -60,10 +60,15 @@ void initialize() {
 
  
 
+
+ 
+
 void disabled() {
+/*
 /*
     control_screen();
     brain_screen();
+
 
 
     while(true) {
@@ -139,8 +144,8 @@ void opcontrol() {
     int ii;
     bool lastRight=false;
 
-    int iiii;
-    bool lastY = false;
+    int iiii = 0;
+    bool lastY = true;
  // controller
     // loop to continuously update motors
     while (true) {
