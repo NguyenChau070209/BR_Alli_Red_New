@@ -7,7 +7,7 @@
 #include "pros/rotation.hpp"
 #include "pros/misc.hpp"
 #include "pros/adi.hpp"
-#include "pros/misc.h"
+//#include "pros/misc.h"
 
 #include "main.h"
 #include "auton.hpp"

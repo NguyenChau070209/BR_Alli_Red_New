@@ -8,6 +8,7 @@
 #include "pros/rotation.hpp"
 #include "pros/adi.hpp"
 #include "lemlib/chassis/chassis.hpp"
+#include "pros/rtos.h"
 
 
 void calibrate_pe();

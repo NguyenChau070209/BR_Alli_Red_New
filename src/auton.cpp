@@ -1,4 +1,3 @@
-
 #include "lemlib/chassis/chassis.hpp"
 #include "pros/imu.hpp"
 #include "pros/motor_group.hpp"
@@ -16,6 +15,7 @@
 #include "robo_config.hpp"
 #include "lemlib/api.hpp"
 #include "api.h"
+
 
 
 
@@ -50,22 +50,41 @@ intake.set_value(true);
 arm.set_value(true);
 goal.set_value(true);
 
+pros::delay(500);
+
 chassis.setPose(-50,10,90);
 
+    //*   CUM 3 BLOCKS   *//
+
 gproll.move(-127);
-chassis.turnToPoint(-24, 22, 700);
-chassis.moveToPoint(-23, 22, 700);                                                    
+chassis.turnToPoint(-25, 22, 700);
+chassis.moveToPoint(-23, 22, 700);   
+
+    //*   CUM 2 BLOCKS   *//
+
+//chassis.moveToPose(-10, 48, 40 , 700, {.lead =0.1, .maxSpeed=70, .minSpeed = 0});    
+
+
+
+   //*   LOAD     //
 
 chassis.turnToPoint(-37, 35, 700);
-chassis.moveToPoint(-46, 44,1000); 
-load.set_value(true);
-chassis.turnToPoint(-57,44, 700);
-chassis.moveToPoint(-72,44, 1500, {true, 90, 60} );
+//chassis.moveToPoint(-46, 44,1000); 
 
-pros::delay(1500);
-chassis.moveToPoint(-28,44, 1500, {false, 100}); 
-pros::delay(200);
-arm.set_value(false);
+chassis.moveToPose(-46, 44, -90, 1000, {true, 2, 0.1, 110, 60}, true);
+pros::delay(500);
+load.set_value(true); //load
+chassis.waitUntilDone();
+
+chassis.turnToPoint(-57,44, 500);
+chassis.moveToPoint(-67,44, 1000, {true, 70, 0} ); // LOAD
+pros::delay(1200);
+
+
+    //*   LONG GOAL //
+chassis.moveToPoint(-30,44, 500, {false, 70}); 
+chassis.waitUntilDone();
+arm.set_value(false); 
  
 pros::delay(5000);
 

@@ -1,4 +1,3 @@
-
 #pragma once
 #include "lemlib/chassis/chassis.hpp"
 #include "lemlib/chassis/trackingWheel.hpp"
@@ -11,7 +10,7 @@
 #include "pros/motor_group.hpp"
 #include "pros/motors.hpp"
 #include "pros/rotation.hpp"
-
+#include "pros/rtos.h"
 
 //chasiss
 extern pros::Controller controller;
