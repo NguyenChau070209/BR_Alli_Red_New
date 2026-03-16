@@ -19,6 +19,18 @@
 #include <future>
 
 
+void loadd(bool mode, bool time){
+  pros::delay(time);
+  load.set_value(mode);
+  chassis.waitUntilDone();
+}
+
+void armm(bool mode, bool time){
+  pros::delay(time);
+  load.set_value(mode);
+  chassis.waitUntilDone();
+
+}
 
 
 
@@ -61,9 +73,7 @@ chassis.setPose(-50,10,90);
 gproll.move(-127);
 chassis.turnToPoint(-25, 22, 700);
 chassis.moveToPoint(-23, 22, 700, {true}, true);   
-pros::delay(500);
-load.set_value(true); //load
-chassis.waitUntilDone();
+loadd(500, true);
 
 
 
@@ -98,8 +108,7 @@ arm.set_value(false);
 
 pros::delay(2500);
 chassis.moveToPoint(-33, 52, 700, {true}, true);
-arm.set_value(true);
-chassis.waitUntilDone();
+armm(true, 0);
 
 chassis.moveToPoint(-28, 52, 700);
 

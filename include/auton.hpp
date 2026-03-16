@@ -33,4 +33,11 @@ extern void load_con();
 
 
 
+extern void loadd();
+extern void armm();
+
+
+
+
+
 
