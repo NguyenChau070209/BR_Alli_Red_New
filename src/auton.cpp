@@ -15,6 +15,7 @@
 #include "robo_config.hpp"
 #include "lemlib/api.hpp"
 #include "api.h"
+#include <future>
 
 
 
@@ -58,14 +59,26 @@ chassis.setPose(-50,10,90);
 
 gproll.move(-127);
 chassis.turnToPoint(-25, 22, 700);
-chassis.moveToPoint(-23, 22, 700);   
+chassis.moveToPoint(-23, 22, 700, {true}, true);   
+pros::delay(500);
+load.set_value(true); //load
+chassis.waitUntilDone();
+
+
 
     //*   CUM 2 BLOCKS   *//
 
-//chassis.moveToPose(-10, 48, 40 , 700, {.lead =0.1, .maxSpeed=70, .minSpeed = 0});    
+chassis.moveToPose(-9, 50, 25 , 900, {.lead =0.1, .maxSpeed=50, .minSpeed = 0}, true);    
+pros::delay(200);
+load.set_value(false); //load
+pros::delay(650);
+load.set_value(true); //load
+chassis.waitUntilDone();
 
+chassis.moveToPose(-36, 35, 90, 900, {.forwards =false, .lead = 0.3, .maxSpeed = 100, .minSpeed=0 });
+chassis.moveToPose(-47, 46, 268, 700, {.forwards =true, .lead = 0.2, .maxSpeed = 100, .minSpeed=0 });
 
-
+/*
    //*   LOAD     //
 
 chassis.turnToPoint(-37, 35, 700);
@@ -84,7 +97,7 @@ pros::delay(1200);
     //*   LONG GOAL //
 chassis.moveToPoint(-30,44, 500, {false, 70}); 
 chassis.waitUntilDone();
-arm.set_value(false); 
+arm.set_value(false);  */
  
 pros::delay(5000);
 
