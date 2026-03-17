@@ -2,6 +2,7 @@
 #include "liblvgl/widgets/chart/lv_chart.h"
 #include "pros/imu.hpp"
 #include "pros/motor_group.hpp"
+#include "pros/motors.h"
 #include "pros/motors.hpp"
 #include "pros/rotation.hpp"
 #include "pros/misc.hpp"
@@ -19,15 +20,15 @@
 #include <future>
 
 
-void loadd(bool mode, bool time){
+void loadd(bool mode, int time){
   pros::delay(time);
   load.set_value(mode);
   chassis.waitUntilDone();
 }
 
-void armm(bool mode, bool time){
+void armm(bool mode, int time){
   pros::delay(time);
-  load.set_value(mode);
+  arm.set_value(mode);
   chassis.waitUntilDone();
 
 }
@@ -58,7 +59,7 @@ void pid_test(){
 
 }
 
-void left_7blocks(){
+void left_9blocks(){
 
 intake.set_value(true);
 arm.set_value(true);
@@ -73,7 +74,7 @@ chassis.setPose(-50,10,90);
 gproll.move(-127);
 chassis.turnToPoint(-25, 22, 700);
 chassis.moveToPoint(-23, 22, 700, {true}, true);   
-loadd(500, true);
+loadd(true, 500);
 
 
 
@@ -87,30 +88,31 @@ load.set_value(true); //load
 pros::delay(500);
 chassis.waitUntilDone();
 
-//chassis.moveToPose(-36, 35, 90, 900, {.forwards =false, .lead = 0.3, .maxSpeed = 100, .minSpeed=0 });
+/*chassis.moveToPose(-36, 35, 270, 900, {.forwards =false, .lead = 0.3, .maxSpeed = 100, .minSpeed=0 });
 
-chassis.moveToPoint(-28, 39, 900, {false, 100, 0});
-chassis.turnToPoint(-36, 46, 300, {true, AngularDirection::CW_CLOCKWISE });
-chassis.moveToPose(-53, 53, 270, 1100, {.forwards =true, .lead = 0.4, .maxSpeed = 120, .minSpeed=0 });
+chassis.moveToPoint(-28, 39, 900, {false, 100, 0}); 
+chassis.turnToPoint(-36, 46, 300, {true, AngularDirection::CW_CLOCKWISE }); */
+chassis.moveToPoint(-18, 26, 700, {false, 100, 0}); 
+chassis.moveToPose(-71, 47.5, 270, 2200, {.forwards =true, .lead = 0.2, .maxSpeed = 120, .minSpeed=0 }); 
 
       //* LOAD //
-chassis.moveToPose(-72, 50, 270, 1400, {.forwards =true, .lead = 0.1, .maxSpeed = 110, .minSpeed=0 });
+//chassis.moveToPose(-72, 50, 270, 1400, {.forwards =true, .lead = 0.1, .maxSpeed = 110, .minSpeed=0 });
 /*chassis.turnToPoint(-57,44, 500);
 chassis.moveToPoint(-67,44, 1000, {true, 70, 0} ); // LOAD */
 pros::delay(300);
 
 
     //*   LONG GOAL //
-chassis.moveToPoint(-28,52, 1000, {false, 70}); 
+chassis.moveToPoint(-28,49, 1000, {false, 70}); 
 pros::delay(200);
 chassis.waitUntilDone();
 arm.set_value(false);  
 
 pros::delay(2500);
-chassis.moveToPoint(-33, 52, 700, {true}, true);
-armm(true, 0);
-
-chassis.moveToPoint(-28, 52, 700);
+chassis.moveToPoint(-33, 52, 500, {true}, true);
+armm(true, 20);
+chassis.moveToPoint(-28, 52, 500);
+chassis.setBrakeMode(pros::E_MOTOR_BRAKE_HOLD);
 
 
 
@@ -135,10 +137,49 @@ chassis.moveToPoint(-30,44, 500, {false, 70});
 chassis.waitUntilDone();
 arm.set_value(false);  */
  
+
+}
+
+
+void left_up(){
+
+  intake.set_value(true);
+arm.set_value(true);
+goal.set_value(true);
+
+pros::delay(500);
+
+chassis.setPose(-46,15,0);
+
+    //*   CUM 3 BLOCKS   *//
+
+gproll.move(-127);
+chassis.moveToPose(-67, 42, 270, 2500, {.lead = 0.6, .maxSpeed = 100, .minSpeed = 50 });
+loadd(true, 300);
+
+/*
+        //* LONG GOAL //
+chassis.moveToPoint(-27,25, 400, {false, 70, 0, 0}); 
+chassis.moveToPose(-40, 40, 270, 600, {.forwards =false, .lead = 0.1, .maxSpeed = 60, .minSpeed=0 }); 
+chassis.moveToPoint(-15,43, 900, {false, 100}); 
+pros::delay(200);
+chassis.waitUntilDone();
+arm.set_value(false);  */
+
+
 pros::delay(5000);
 
 
+
 }
+
+
+
+
+
+
+
+
 
 //CONTROLLER - driving
 

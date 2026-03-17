@@ -23,7 +23,9 @@
 
 
 extern void pid_test();
-extern void left_7blocks();
+extern void left_9blocks();
+extern void left_up();
+
 
 extern void motorgr_con();
 extern void intake_con();
