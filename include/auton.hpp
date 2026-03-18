@@ -24,14 +24,14 @@
 
 extern void pid_test();
 extern void left_9blocks();
+extern void right_9blocks();
 extern void left_up();
+extern void right_down();
+extern void left_7blocks();
+extern void right_7blocks();
+extern void awp();
 
 
-extern void motorgr_con();
-extern void intake_con();
-extern void arm_con();
-extern void goal_con();
-extern void load_con();
 
 
 

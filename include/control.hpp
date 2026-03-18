@@ -17,3 +17,10 @@ void brain_screen();
 
 extern int selection;
 extern int autonSelection;
+
+
+extern void motorgr_con();
+extern void intake_con();
+extern void arm_con();
+extern void goal_con();
+extern void load_con();

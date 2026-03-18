@@ -143,7 +143,7 @@ arm.set_value(false);  */
 
 void left_up(){
 
-  intake.set_value(true);
+intake.set_value(true);
 arm.set_value(true);
 goal.set_value(true);
 
@@ -155,10 +155,15 @@ chassis.setPose(-46,15,0);
 
 gproll.move(-127);
 chassis.moveToPose(-67, 42, 270, 2500, {.lead = 0.6, .maxSpeed = 100, .minSpeed = 50 });
-loadd(true, 300);
+loadd(true, 300); 
+
+
+
+
+
 
 /*
-        //* LONG GOAL //
+  //* LONG GOAL //
 chassis.moveToPoint(-27,25, 400, {false, 70, 0, 0}); 
 chassis.moveToPose(-40, 40, 270, 600, {.forwards =false, .lead = 0.1, .maxSpeed = 60, .minSpeed=0 }); 
 chassis.moveToPoint(-15,43, 900, {false, 100}); 
@@ -181,99 +186,3 @@ pros::delay(5000);
 
 
 
-//CONTROLLER - driving
-
-/** 
- + R2 - vào blocks 
- + R1 - ra blocks
- + L1 - upper mid
- + B - lowwer mid
-*/
-void motorgr_con(){
-
-    if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_R2)){
-      gproll.move(127);
-    } else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_R1)) {
-      gproll.move(-127);
-    } else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_L1)){
-      gproll.move(74);
-    } else  if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_B)) {
-      gproll.move(-53);
-    }
-     /*else {
-      gproll.move(0);
-    }*/
-}
-
-
-// ARM - L2
-int n;
-bool lastL2=false;
-
-void arm_con(){
-    bool currentL2 = controller.get_digital(pros::E_CONTROLLER_DIGITAL_L2);
-    if (currentL2 && !lastL2) {
-        n++;   
-    }
-    lastL2 = currentL2;
-    if (n % 2 == 0) {
-      arm.set_value(false);
-    } else {
-      arm.set_value(true);       
-    }
-}
-
-//INDEXER - DOWN
-int i;
-bool lastDown = false;
-
-void goal_con(){
-    bool currentDown = controller.get_digital(pros::E_CONTROLLER_DIGITAL_DOWN);
-    if (currentDown && !lastDown) {
-        i++;   // tăng trạng thái
-    }
-    lastDown = currentDown;
-    if (i % 2 == 0) {
-     goal.set_value(false);
-     
-    } else {
-     goal.set_value(true);   
-         
-    }
-}
-
-//LOAD - RIGHT
-int ii;
-bool lastRight=false;
-
-void load_con(){
-    bool currentRight = controller.get_digital(pros::E_CONTROLLER_DIGITAL_RIGHT);
-    if (currentRight && !lastRight) {
-        ii++;   
-    }
-    lastRight = currentRight;
-    if (ii % 2 == 0) {
-      load.set_value(false);
-    } else {
-      load.set_value(true);       
-    }
-}
-
-//INTAKE - Y
-int iiii;
-bool lastY = false;
-void intake_con(){
-    bool currentY = controller.get_digital(pros::E_CONTROLLER_DIGITAL_Y);
-    if (currentY && !lastY) {
-        iiii++;   // tăng trạng thái
-    }
-    lastY = currentY;
-    if (iiii % 2 == 0) {
-     descore.set_value(false);
-     //rolldown.setVelocity(50, percent);
-    } else {
-     descore.set_value(true);  
-     //rolldown.setVelocity(100, percent);         
-    }
-
-}

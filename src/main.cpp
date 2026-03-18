@@ -1,6 +1,7 @@
 #include "lemlib/chassis/chassis.hpp"
 #include "pros/imu.hpp"
 #include "pros/motor_group.hpp"
+#include "pros/motors.h"
 #include "pros/motors.hpp"
 #include "pros/rotation.hpp"
 #include "pros/misc.hpp"
@@ -133,6 +134,10 @@ void autonomous() {
 }
 
 void opcontrol() {
+
+    intake.set_value(true);
+    chassis.setBrakeMode(pros::E_MOTOR_BRAKE_COAST);
+
 	int n;
     bool lastL2=false;
 
@@ -151,11 +156,12 @@ void opcontrol() {
         int leftY = controller.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y);
         int rightX = controller.get_analog(pros::E_CONTROLLER_ANALOG_RIGHT_X);
         // move the chassis with curvature drive
-        chassis.arcade(leftY, rightX);
+        chassis.arcade(leftY, rightX, false, 0.5);
         // delay to save resources
         pros::delay(10);
         controller.print(1, 0, "theta: %2.f", chassis.getPose().theta);
 		//button
+
 		
     //! MOTOR GROUP //!
      /** 
@@ -165,13 +171,15 @@ void opcontrol() {
         + B - lowwer mid */
 
     if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_R2)){
-      gproll.move(127);
-    } else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_R1)) {
       gproll.move(-127);
+    } else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_R1)) {
+      gproll.move(127);
     } else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_L1)){
       gproll.move(74);
     } else  if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_B)) {
       gproll.move(-53);
+    } else {
+      gproll.move(0);
     }
     
 

@@ -15,6 +15,109 @@
 #include "lemlib/api.hpp"
 #include "api.h"
 
+
+//CONTROLLER - driving
+
+/** 
+ + R2 - vào blocks 
+ + R1 - ra blocks
+ + L1 - upper mid
+ + B - lowwer mid
+*/
+void motorgr_con(){
+
+    if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_R2)){
+      gproll.move(127);
+    } else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_R1)) {
+      gproll.move(-127);
+    } else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_L1)){
+      gproll.move(74);
+    } else  if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_B)) {
+      gproll.move(-53);
+    }
+     /*else {
+      gproll.move(0);
+    }*/
+}
+
+
+// ARM - L2
+int n;
+bool lastL2=false;
+
+void arm_con(){
+    bool currentL2 = controller.get_digital(pros::E_CONTROLLER_DIGITAL_L2);
+    if (currentL2 && !lastL2) {
+        n++;   
+    }
+    lastL2 = currentL2;
+    if (n % 2 == 0) {
+      arm.set_value(false);
+    } else {
+      arm.set_value(true);       
+    }
+}
+
+//INDEXER - DOWN
+int i;
+bool lastDown = false;
+
+void goal_con(){
+    bool currentDown = controller.get_digital(pros::E_CONTROLLER_DIGITAL_DOWN);
+    if (currentDown && !lastDown) {
+        i++;   // tăng trạng thái
+    }
+    lastDown = currentDown;
+    if (i % 2 == 0) {
+     goal.set_value(false);
+     
+    } else {
+     goal.set_value(true);   
+         
+    }
+}
+
+//LOAD - RIGHT
+int ii;
+bool lastRight=false;
+
+void load_con(){
+    bool currentRight = controller.get_digital(pros::E_CONTROLLER_DIGITAL_RIGHT);
+    if (currentRight && !lastRight) {
+        ii++;   
+    }
+    lastRight = currentRight;
+    if (ii % 2 == 0) {
+      load.set_value(false);
+    } else {
+      load.set_value(true);       
+    }
+}
+
+//INTAKE - Y
+int iiii;
+bool lastY = false;
+void intake_con(){
+    bool currentY = controller.get_digital(pros::E_CONTROLLER_DIGITAL_Y);
+    if (currentY && !lastY) {
+        iiii++;   // tăng trạng thái
+    }
+    lastY = currentY;
+    if (iiii % 2 == 0) {
+     descore.set_value(false);
+     //rolldown.setVelocity(50, percent);
+    } else {
+     descore.set_value(true);  
+     //rolldown.setVelocity(100, percent);         
+    }
+
+}
+
+
+
+
+
+
 void calibrate_pe(){
 
         // Hiển thị trạng thái calibrate trên Brain và Controller
