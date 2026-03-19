@@ -30,9 +30,13 @@ void armm(bool mode, int time){
   pros::delay(time);
   arm.set_value(mode);
   chassis.waitUntilDone();
-
 }
 
+void goall(bool mode, int time){
+  pros::delay(time);
+  goal.set_value(mode);
+  chassis.waitUntilDone();
+}
 
 
 void pid_test(){
@@ -154,10 +158,33 @@ chassis.setPose(-46,15,0);
     //*   CUM 3 BLOCKS   *//
 
 gproll.move(-127);
-chassis.moveToPose(-67, 42, 270, 2500, {.lead = 0.6, .maxSpeed = 100, .minSpeed = 50 });
+/*chassis.moveToPose(-64, 40, 270, 1500, {.lead = 0.4, .maxSpeed = 100, .minSpeed = 40 });
 loadd(true, 300); 
+pros::delay(300);
 
+chassis.moveToPoint(-28,49, 1000, {false, 70}); 
+pros::delay(200);
+chassis.waitUntilDone();
+arm.set_value(false);  */
 
+chassis.moveToPoint(-48, 37, 700);
+//chassis.moveToPose(-48, 45,0, 600);
+loadd(true, 300); 
+//chassis.turnToPoint(-69, 44, 400);
+chassis.moveToPose(-62, 44, 270, 1100, {.horizontalDrift = 2, .lead = 0, .maxSpeed=70, .minSpeed=40, });
+pros::delay(500);
+chassis.moveToPoint(-20,45, 1500, {false, 90}); //LOAD
+loadd(false, 50);
+chassis.waitUntilDone();
+arm.set_value(false);  
+pros::delay(300);
+armm(true, 200);
+
+chassis.moveToPose(-19, 23, 135, 900, {.horizontalDrift = 2, .lead = 0, .maxSpeed = 90, .minSpeed = 40 }, true);
+loadd(true, 400);
+chassis.turnToPoint(-27, 30,400);
+goall(false, 200);
+chassis.moveToPose(-8, 8, -45, 600, {false});
 
 
 
