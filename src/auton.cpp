@@ -171,21 +171,28 @@ chassis.moveToPoint(-48, 37, 700);
 //chassis.moveToPose(-48, 45,0, 600);
 loadd(true, 300); 
 //chassis.turnToPoint(-69, 44, 400);
-chassis.moveToPose(-62, 44, 270, 1100, {.horizontalDrift = 2, .lead = 0, .maxSpeed=70, .minSpeed=40, });
+chassis.moveToPose(-62, 44, 270, 1200, {.horizontalDrift = 2, .lead = 0, .maxSpeed=70, .minSpeed=40, });
 pros::delay(500);
-chassis.moveToPoint(-20,45, 1500, {false, 90}); //LOAD
+chassis.moveToPoint(-20,45, 900, {false, 70, 30}); //LOAD
 loadd(false, 50);
 chassis.waitUntilDone();
 arm.set_value(false);  
-pros::delay(300);
-armm(true, 200);
+pros::delay(1200);
+armm(true, 400);
 
-chassis.moveToPose(-19, 23, 135, 900, {.horizontalDrift = 2, .lead = 0, .maxSpeed = 90, .minSpeed = 40 }, true);
-loadd(true, 400);
+chassis.moveToPose(-22, 20, 135, 900, {.horizontalDrift = 2, .lead = 0, .maxSpeed = 90, .minSpeed = 40 }, true);
+loadd(true, 700);
 chassis.turnToPoint(-27, 30,400);
-goall(false, 200);
-chassis.moveToPose(-8, 8, -45, 600, {false});
+chassis.moveToPose(-6, 5, 305, 1000, {.forwards = false,  .lead = 0, .maxSpeed = 60, .minSpeed = 20});
+chassis.waitUntilDone();
+goall(false, 1000);
+pros::delay(500);
+loadd(false, 50);
 
+
+chassis.moveToPose(-29, 41, 270, 1500, {.horizontalDrift = 2, .lead = 0.1, .maxSpeed = 70, .minSpeed = 40 });
+armm(false, 800);
+chassis.moveToPoint(-12, 40, 900, {false, 60, 20});
 
 
 
