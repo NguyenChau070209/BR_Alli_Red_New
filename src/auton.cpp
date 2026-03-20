@@ -155,44 +155,36 @@ pros::delay(500);
 
 chassis.setPose(-46,15,0);
 
-    //*   CUM 3 BLOCKS   *//
-
 gproll.move(-127);
-/*chassis.moveToPose(-64, 40, 270, 1500, {.lead = 0.4, .maxSpeed = 100, .minSpeed = 40 });
-loadd(true, 300); 
-pros::delay(300);
 
-chassis.moveToPoint(-28,49, 1000, {false, 70}); 
-pros::delay(200);
-chassis.waitUntilDone();
-arm.set_value(false);  */
-
-chassis.moveToPoint(-48, 37, 700);
-//chassis.moveToPose(-48, 45,0, 600);
+        //* LOAD // 
+chassis.moveToPoint(-48, 38, 700);
 loadd(true, 300); 
-//chassis.turnToPoint(-69, 44, 400);
-chassis.moveToPose(-62, 44, 270, 1200, {.horizontalDrift = 2, .lead = 0, .maxSpeed=70, .minSpeed=40, });
+chassis.moveToPose(-63, 43, 270, 1200, {.horizontalDrift = 2, .lead = 0, .maxSpeed=70, .minSpeed=40, });
 pros::delay(500);
-chassis.moveToPoint(-20,45, 900, {false, 70, 30}); //LOAD
+
+        //* LONG GOAL //
+chassis.moveToPoint(-20,45, 1000, {false, 70, 30}); //LOAD
 loadd(false, 50);
 chassis.waitUntilDone();
 arm.set_value(false);  
-pros::delay(1200);
+pros::delay(800);
 armm(true, 400);
 
-chassis.moveToPose(-22, 20, 135, 900, {.horizontalDrift = 2, .lead = 0, .maxSpeed = 90, .minSpeed = 40 }, true);
+        //* CUM 3 BLOCKS //
+
+chassis.moveToPose(-22, 20, 135, 1100, {.horizontalDrift = 2, .lead = 0, .maxSpeed = 90, .minSpeed = 40 }, true);
 loadd(true, 700);
 chassis.turnToPoint(-27, 30,400);
-chassis.moveToPose(-6, 5, 305, 1000, {.forwards = false,  .lead = 0, .maxSpeed = 60, .minSpeed = 20});
-chassis.waitUntilDone();
-goall(false, 1000);
-pros::delay(500);
+chassis.moveToPose(-6, 5, 305, 1100, {.forwards = false,  .lead = 0, .maxSpeed = 60, .minSpeed = 20}, true);
+goall(false, 1200);
+pros::delay(900);
 loadd(false, 50);
 
-
-chassis.moveToPose(-29, 41, 270, 1500, {.horizontalDrift = 2, .lead = 0.1, .maxSpeed = 70, .minSpeed = 40 });
+       //* DESCORE //
+chassis.moveToPose(-33, 41, 270, 1500, {.horizontalDrift = 2, .lead = 0.1, .maxSpeed = 70, .minSpeed = 40 });
 armm(false, 800);
-chassis.moveToPoint(-12, 40, 900, {false, 60, 20});
+chassis.moveToPose(-6, 39, 270, 1800, {.forwards = false, .lead = 0, .maxSpeed = 70, .minSpeed = 0 });
 
 
 
