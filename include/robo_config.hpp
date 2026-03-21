@@ -9,6 +9,7 @@
 #include "pros/misc.hpp"
 #include "pros/motor_group.hpp"
 #include "pros/motors.hpp"
+#include "pros/optical.hpp"
 #include "pros/rotation.hpp"
 #include "pros/rtos.h"
 
@@ -20,6 +21,7 @@ extern pros::Motor right_motors;
 //sensor
 extern pros::Rotation verticalEnc;
 extern pros::Imu imu;
+extern pros::Optical opti;
 
 //intake
 extern pros::MotorGroup gproll;

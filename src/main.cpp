@@ -14,6 +14,7 @@
 #include "control.hpp"
 #include "lemlib/api.hpp"
 #include "api.h"
+#include "pros/optical.hpp"
 
 
 

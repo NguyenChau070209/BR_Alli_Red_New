@@ -8,6 +8,7 @@
 #include "pros/misc.hpp"
 #include "pros/adi.hpp"
 #include "pros/misc.h"
+#include "pros/optical.hpp"
 
 #include "main.h"
 #include "auton.hpp"
