@@ -31,9 +31,13 @@ void armm(bool mode, int time){
   pros::delay(time);
   arm.set_value(mode);
   chassis.waitUntilDone();
-
 }
 
+void goall(bool mode, int time){
+  pros::delay(time);
+  goal.set_value(mode);
+  chassis.waitUntilDone();
+}
 
 
 void pid_test(){
@@ -152,14 +156,36 @@ pros::delay(500);
 
 chassis.setPose(-46,15,0);
 
-    //*   CUM 3 BLOCKS   *//
-
 gproll.move(-127);
-chassis.moveToPose(-67, 42, 270, 2500, {.lead = 0.6, .maxSpeed = 100, .minSpeed = 50 });
+
+        //* LOAD // 
+chassis.moveToPoint(-48, 38, 700);
 loadd(true, 300); 
+chassis.moveToPose(-63, 43, 270, 1200, {.horizontalDrift = 2, .lead = 0, .maxSpeed=70, .minSpeed=40, });
+pros::delay(500);
 
+        //* LONG GOAL //
+chassis.moveToPoint(-20,45, 1000, {false, 70, 30}); //LOAD
+loadd(false, 50);
+chassis.waitUntilDone();
+arm.set_value(false);  
+pros::delay(800);
+armm(true, 400);
 
+        //* CUM 3 BLOCKS //
 
+chassis.moveToPose(-22, 20, 135, 1100, {.horizontalDrift = 2, .lead = 0, .maxSpeed = 90, .minSpeed = 40 }, true);
+loadd(true, 700);
+chassis.turnToPoint(-27, 30,400);
+chassis.moveToPose(-6, 5, 305, 1100, {.forwards = false,  .lead = 0, .maxSpeed = 60, .minSpeed = 20}, true);
+goall(false, 1200);
+pros::delay(900);
+loadd(false, 50);
+
+       //* DESCORE //
+chassis.moveToPose(-33, 41, 270, 1500, {.horizontalDrift = 2, .lead = 0.1, .maxSpeed = 70, .minSpeed = 40 });
+armm(false, 800);
+chassis.moveToPose(-6, 39, 270, 1800, {.forwards = false, .lead = 0, .maxSpeed = 70, .minSpeed = 0 });
 
 
 
@@ -180,7 +206,53 @@ pros::delay(5000);
 }
 
 
+void left_7blocks(){
 
+intake.set_value(true);
+arm.set_value(true);
+goal.set_value(true);
+
+pros::delay(500);
+
+chassis.setPose(-50,10,90);
+
+    //*   CUM 3 BLOCKS   *//
+
+gproll.move(-127);
+chassis.turnToPoint(-25, 22, 700);
+chassis.moveToPoint(-23, 22, 700);   
+loadd(true, 500);
+
+    //*   LOAD     //
+
+//chassis.turnToPoint(-37, 35, 700);
+
+chassis.moveToPose(-56, 44, 270, 1500, {true, 2, 0.1, 70, 30});
+/*
+chassis.turnToPoint(-57,44, 500);
+ // LOAD */
+ //chassis.moveToPoint(-68,43, 1800, {true, 50, 20} );
+ chassis.moveToPose(-70, 45, 270, 1500, {true, 2, 0, 70, 30});
+
+pros::delay(500);
+
+
+    //*   LONG GOAL //
+chassis.moveToPoint(-22,44, 700, {false, 70}); 
+chassis.waitUntilDone();
+arm.set_value(false); 
+
+pros::delay(1500);
+
+chassis.moveToPose(-48, 33, 270, 1000, {.horizontalDrift = 2, .lead = 0.2, .maxSpeed = 80, .minSpeed = 30});
+chassis.turnToHeading(280, 800);
+chassis.moveToPose(-20, 32, 270, 1500, {.forwards= false, .horizontalDrift = 2, .lead = 0, .maxSpeed = 80, .minSpeed = 50});
+
+chassis.setBrakeMode(pros::E_MOTOR_BRAKE_HOLD);
+pros::delay(5000);
+
+
+}
 
 
 

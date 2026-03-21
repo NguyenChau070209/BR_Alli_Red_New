@@ -38,6 +38,7 @@ extern void awp();
 
 extern void loadd();
 extern void armm();
+extern void goall();
 
 
 
