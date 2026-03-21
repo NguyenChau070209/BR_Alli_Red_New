@@ -100,7 +100,7 @@ chassis.waitUntilDone();
 chassis.moveToPoint(-28, 39, 900, {false, 100, 0}); 
 chassis.turnToPoint(-36, 46, 300, {true, AngularDirection::CW_CLOCKWISE }); */
 chassis.moveToPoint(-18, 26, 700, {false, 100, 0}); 
-chassis.moveToPose(-71, 47.5, 270, 2200, {.forwards =true, .lead = 0.2, .maxSpeed = 120, .minSpeed=0 }); 
+chassis.moveToPose(-75, 45, 270, 2800, {.forwards =true, .lead = 0.2, .maxSpeed = 120, .minSpeed=60 }); 
 
       //* LOAD //
 //chassis.moveToPose(-72, 50, 270, 1400, {.forwards =true, .lead = 0.1, .maxSpeed = 110, .minSpeed=0 });
@@ -110,39 +110,18 @@ pros::delay(300);
 
 
     //*   LONG GOAL //
-chassis.moveToPoint(-28,49, 1000, {false, 70}); 
-pros::delay(200);
+chassis.moveToPoint(-28,45, 1400, {false, 70}); 
+//pros::delay(200);
 chassis.waitUntilDone();
 arm.set_value(false);  
 
-pros::delay(2500);
-chassis.moveToPoint(-33, 52, 500, {true}, true);
+pros::delay(1800);
+chassis.moveToPoint(-38, 45, 500, {true}, true);
 armm(true, 20);
-chassis.moveToPoint(-28, 52, 500);
+chassis.moveToPoint(-28, 45, 500);
 chassis.setBrakeMode(pros::E_MOTOR_BRAKE_HOLD);
 
 
-
-/*
-   //*   LOAD     //
-
-chassis.turnToPoint(-37, 35, 700);
-//chassis.moveToPoint(-46, 44,1000); 
-
-chassis.moveToPose(-46, 44, -90, 1000, {true, 2, 0.1, 110, 60}, true);
-pros::delay(500);
-load.set_value(true); //load
-chassis.waitUntilDone();
-
-chassis.turnToPoint(-57,44, 500);
-chassis.moveToPoint(-67,44, 1000, {true, 70, 0} ); // LOAD
-pros::delay(1200);
-
-
-    //*   LONG GOAL //
-chassis.moveToPoint(-30,44, 500, {false, 70}); 
-chassis.waitUntilDone();
-arm.set_value(false);  */
  
 
 }

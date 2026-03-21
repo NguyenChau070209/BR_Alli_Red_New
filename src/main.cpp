@@ -240,7 +240,7 @@ void opcontrol() {
 	if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_UP)) {
 			
         //controller.print("Error: %f \n", chassis.getError());
-		left_7blocks();
+		left_9blocks();
 		
 		}
     }
