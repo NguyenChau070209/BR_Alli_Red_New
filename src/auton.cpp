@@ -40,6 +40,8 @@ void goall(bool mode, int time){
 }
 
 
+
+
 void pid_test(){
  /*/ chassis.turnToHeading(90, 1000);
   pros::delay(2000);
@@ -214,9 +216,9 @@ goal.set_value(true);
 
 pros::delay(500);
 
-chassis.setPose(-50,10,90);
+/*chassis.setPose(-50,10,90);
 
-    //*   CUM 3 BLOCKS   *//
+    //*   CUM 3 BLOCKS   //
 
 gproll.move(-127);
 chassis.turnToPoint(-25, 22, 700);
@@ -230,7 +232,7 @@ loadd(true, 500);
 chassis.moveToPose(-56, 44, 270, 1500, {true, 2, 0.1, 70, 30});
 /*
 chassis.turnToPoint(-57,44, 500);
- // LOAD */
+ // LOAD /
  //chassis.moveToPoint(-68,43, 1800, {true, 50, 20} );
  chassis.moveToPose(-70, 45, 270, 1500, {true, 2, 0, 70, 30});
 
@@ -249,7 +251,32 @@ chassis.turnToHeading(280, 800);
 chassis.moveToPose(-20, 32, 270, 1500, {.forwards= false, .horizontalDrift = 2, .lead = 0, .maxSpeed = 80, .minSpeed = 50});
 
 chassis.setBrakeMode(pros::E_MOTOR_BRAKE_HOLD);
-pros::delay(5000);
+pros::delay(5000); */
+
+
+chassis.setPose(-50,10,90);
+
+gproll.move(-127);
+chassis.turnToPoint(-24, 22, 700);
+chassis.moveToPoint(-23, 22, 700);                                                    
+loadd(true, 500);
+
+//chassis.turnToPoint(-37, 35, 500);
+//chassis.moveToPoint(-40, 35, 500, {.maxSpeed = 90, .minSpeed =50, .earlyExitRange = 3}); 
+//load.set_value(true);
+//chassis.turnToPoint(-57,44, 700);
+chassis.moveToPose(-78,42, 270, 2400, {true, 2, 0.1, 120, 50} );
+
+pros::delay(500);
+
+chassis.moveToPoint(-28,45, 1200, {false, 70}); 
+pros::delay(200);
+chassis.waitUntilDone();
+arm.set_value(false);
+pros::delay(1400);
+chassis.moveToPoint(-50,46, 1000, {true, 100}); 
+chassis.moveToPose(-10, 62, 70, 1500, {true, 2, 0.1, 90, 30});
+chassis.setBrakeMode(pros::E_MOTOR_BRAKE_HOLD);
 
 
 }
