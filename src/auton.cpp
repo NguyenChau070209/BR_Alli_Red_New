@@ -41,7 +41,7 @@ void goall(bool mode, int time){
 
 
 
-bool checkcolor = false;
+bool checkcolor = true;
 
 void colorTask() {
   opti.set_integration_time(50); // đặt 1 lần ở đây
@@ -282,7 +282,7 @@ goal.set_value(true);
 
 pros::delay(500);
 
-pros::Task color_checker(colorTask);
+//pros::Task color_checker(colorTask);
 chassis.setPose(-50,-10,90);
 
     //*   CUM 3 BLOCKS   *//
@@ -307,25 +307,29 @@ chassis.waitUntilDone();
       //* LOAD //
 
 chassis.moveToPoint(-18, -24, 700, {false, 100, 0}); 
-chassis.moveToPose(-72, -46.5, 270, 3600, {.forwards =true, .lead = 0.2, .maxSpeed = 90, .minSpeed=60 }); 
+chassis.moveToPose(-70.5, -49, 270, 2700, {.forwards =true, .lead = 0.2, .maxSpeed = 60, .minSpeed=40 }); 
 pros::delay(300);
 
 
     //*   LONG GOAL //
-checkcolor = true;
+//checkcolor = true;
 
-chassis.moveToPoint(-23,-46, 1400, {false, 70}); 
+chassis.moveToPoint(-23,-47.5, 1400, {false, 70}); 
 //pros::delay(200);
 chassis.waitUntilDone();
 arm.set_value(false);  
 
-pros::delay(1800);
-chassis.moveToPoint(-38, -46, 500, {true}, true);
+pros::delay(2000);
+chassis.moveToPoint(-38, -47.5, 500, {true}, true);
 armm(true, 20);
-chassis.moveToPoint(-28, -46, 500, {false});
+chassis.moveToPoint(-28, -47.5, 500, {false});
 chassis.setBrakeMode(pros::E_MOTOR_BRAKE_HOLD);
 
 
  
 
 }
+
+
+
+
