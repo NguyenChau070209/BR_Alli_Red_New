@@ -41,9 +41,9 @@ void goall(bool mode, int time){
 
 
 
-bool checkcolor = true;
+bool checkcolor = false;
 
-int colorTask() {
+void colorTask() {
   opti.set_integration_time(50); // đặt 1 lần ở đây
 
 while (true) {
@@ -57,7 +57,6 @@ while (true) {
     }
     pros::delay(3);
   }
-  return 0;
 }
 
 
@@ -95,6 +94,7 @@ goal.set_value(true);
 
 pros::delay(500);
 
+pros::Task color_checker(colorTask);
 chassis.setPose(-50,10,90);
 
     //*   CUM 3 BLOCKS   *//
@@ -131,6 +131,8 @@ pros::delay(300);
 
 
     //*   LONG GOAL //
+checkcolor = true;
+
 chassis.moveToPoint(-28,45, 1400, {false, 70}); 
 //pros::delay(200);
 chassis.waitUntilDone();
@@ -155,7 +157,7 @@ arm.set_value(true);
 goal.set_value(true);
 
 pros::delay(500);
-
+pros::Task color_checker(colorTask);
 chassis.setPose(-46,15,0);
 
 gproll.move(-127);
@@ -167,6 +169,8 @@ chassis.moveToPose(-63, 43, 270, 1200, {.horizontalDrift = 2, .lead = 0, .maxSpe
 pros::delay(500);
 
         //* LONG GOAL //
+checkcolor = true;
+
 chassis.moveToPoint(-20,45, 1000, {false, 70, 30}); //LOAD
 loadd(false, 50);
 chassis.waitUntilDone();
@@ -253,27 +257,29 @@ chassis.moveToPose(-20, 32, 270, 1500, {.forwards= false, .horizontalDrift = 2, 
 chassis.setBrakeMode(pros::E_MOTOR_BRAKE_HOLD);
 pros::delay(5000); */
 
-
+pros::Task color_checker(colorTask);
 chassis.setPose(-50,10,90);
 
+    //* CUM 3 BLOCKS  //
 gproll.move(-127);
 chassis.turnToPoint(-24, 22, 700);
 chassis.moveToPoint(-23, 22, 700);                                                    
 loadd(true, 500);
 
-//chassis.turnToPoint(-37, 35, 500);
-//chassis.moveToPoint(-40, 35, 500, {.maxSpeed = 90, .minSpeed =50, .earlyExitRange = 3}); 
-//load.set_value(true);
-//chassis.turnToPoint(-57,44, 700);
+    //*  LOAD  // 
 chassis.moveToPose(-78,42, 270, 2400, {true, 2, 0.1, 120, 50} );
-
 pros::delay(500);
+
+    //* LONG GOAL  //
+checkcolor = true;
 
 chassis.moveToPoint(-28,45, 1200, {false, 70}); 
 pros::delay(200);
 chassis.waitUntilDone();
 arm.set_value(false);
 pros::delay(1400);
+
+    //*  DESCORE  //
 chassis.moveToPoint(-50,46, 1000, {true, 100}); 
 chassis.moveToPose(-10, 62, 70, 1500, {true, 2, 0.1, 90, 30});
 chassis.setBrakeMode(pros::E_MOTOR_BRAKE_HOLD);
