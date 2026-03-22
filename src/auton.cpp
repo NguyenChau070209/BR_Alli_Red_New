@@ -41,6 +41,27 @@ void goall(bool mode, int time){
 
 
 
+bool checkcolor = true;
+
+int colorTask() {
+  opti.set_integration_time(50); // đặt 1 lần ở đây
+
+while (true) {
+    if (checkcolor) {
+      double hue = opti.get_hue();
+      if (190 < hue && hue < 210) {
+        gproll.move(-127);
+        pros::delay(1500);
+        gproll.move(127);
+      }
+    }
+    pros::delay(3);
+  }
+  return 0;
+}
+
+
+
 
 void pid_test(){
  /*/ chassis.turnToHeading(90, 1000);
