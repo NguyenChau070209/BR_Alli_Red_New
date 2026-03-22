@@ -153,6 +153,7 @@ void opcontrol() {
  // controller
     // loop to continuously update motors
     while (true) {
+        chassis.setBrakeMode(pros::E_MOTOR_BRAKE_COAST);
         // get joystick positions
         int leftY = controller.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y);
         int rightX = controller.get_analog(pros::E_CONTROLLER_ANALOG_RIGHT_X);
@@ -240,7 +241,7 @@ void opcontrol() {
 	if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_UP)) {
 			
         //controller.print("Error: %f \n", chassis.getError());
-		left_9blocks();
+		right_9blocks();
 		
 		}
     }

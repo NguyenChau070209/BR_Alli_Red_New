@@ -4,6 +4,7 @@
 #include "pros/imu.hpp"
 #include "pros/motor_group.hpp"
 #include "pros/motors.hpp"
+#include "pros/optical.hpp"
 #include "pros/rotation.hpp"
 #include "pros/misc.hpp"
 #include "pros/adi.hpp"
@@ -40,8 +41,10 @@ lemlib::Drivetrain drivetrain(&leftMotors, // left motor group
 //intake
   pros::MotorGroup gproll({-17, 18}, pros::MotorGearset::blue);
 
+// Optical port 10
+pros::Optical opti(10);
 
-// Inertial Sensor on port 10
+// Inertial Sensor on port 19
 pros::Imu imu(19);
 
 //Rotation on port 20
@@ -92,15 +95,15 @@ lemlib::OdomSensors sensors(&vertical, // vertical tracking wheel
 
 
 // input curve for throttle input during driver control
-lemlib::ExpoDriveCurve throttleCurve(3, // joystick deadband out of 127
-                                     10, // minimum output where drivetrain will move out of 127
-                                     1.012 // expo curve gain
+lemlib::ExpoDriveCurve throttleCurve(0, // joystick deadband out of 127
+                                     0, // minimum output where drivetrain will move out of 127
+                                     1.01 // expo curve gain
 );
 
 // input curve for steer input during driver control
-lemlib::ExpoDriveCurve steerCurve(3, // joystick deadband out of 127
-                                  10, // minimum output where drivetrain will move out of 127
-                                  1.05 // expo curve gain
+lemlib::ExpoDriveCurve steerCurve(0, // joystick deadband out of 127
+                                  0, // minimum output where drivetrain will move out of 127
+                                  1.008 // expo curve gain
 );
 
 
