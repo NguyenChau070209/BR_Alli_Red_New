@@ -378,7 +378,7 @@ pros::delay(1400);
 //chassis.moveToPoint(-40,-45, 1000, {true, 100}); 
 //chassis.turnToHeading(60, 500); 
 //chassis.moveToPose(-38, -45, 270, 700, {true, 2, 0, 90, 0});
-chassis.moveToPose(-10, -38, 60, 1500, {true, 2, 0.2, 90, 0});
+chassis.moveToPose(-10, -38, 60, 1500, {true, 2, 0.2, 70, 0});
 //chassis.setBrakeMode(pros::E_MOTOR_BRAKE_HOLD);
 
 
@@ -407,7 +407,7 @@ pros::delay(500);
         //* LONG GOAL //
 checkcolor = true;
 
-chassis.moveToPoint(-20,-45, 1000, {false, 70, 30}); //LOAD
+chassis.moveToPoint(-20,-45, 1000, {false, 70, 30}); 
 loadd(false, 50);
 chassis.waitUntilDone();
 arm.set_value(false);  
