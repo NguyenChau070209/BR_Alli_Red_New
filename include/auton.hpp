@@ -32,7 +32,7 @@ extern void left_7blocks();
 extern void right_7blocks();
 extern void awp();
 
-
+extern void colorTask();
 
 
 
