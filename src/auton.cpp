@@ -39,6 +39,12 @@ void goall(bool mode, int time){
   chassis.waitUntilDone();
 }
 
+void intakee(bool mode, int time){
+  pros::delay(time);
+  intake.set_value(mode);
+  chassis.waitUntilDone();
+}
+
 
 
 bool checkcolor = true;
@@ -374,6 +380,59 @@ pros::delay(1400);
 //chassis.moveToPose(-38, -45, 270, 700, {true, 2, 0, 90, 0});
 chassis.moveToPose(-10, -38, 60, 1500, {true, 2, 0.2, 90, 0});
 //chassis.setBrakeMode(pros::E_MOTOR_BRAKE_HOLD);
+
+
+}
+
+
+
+void right_down(){
+
+intake.set_value(true);
+arm.set_value(true);
+goal.set_value(true);
+
+pros::delay(500);
+pros::Task color_checker(colorTask);
+chassis.setPose(-46,-15,180);
+
+gproll.move(-127);
+
+        //* LOAD // 
+chassis.moveToPoint(-48, -38, 700);
+loadd(true, 300); 
+chassis.moveToPose(-63, -43, 270, 1200, {.horizontalDrift = 2, .lead = 0, .maxSpeed=70, .minSpeed=40, });
+pros::delay(500);
+
+        //* LONG GOAL //
+checkcolor = true;
+
+chassis.moveToPoint(-20,-45, 1000, {false, 70, 30}); //LOAD
+loadd(false, 50);
+chassis.waitUntilDone();
+arm.set_value(false);  
+pros::delay(800);
+armm(true, 400);
+
+        //* CUM 3 BLOCKS //
+
+chassis.moveToPose(-22, -20, 35, 1100, {.horizontalDrift = 2, .lead = 0, .maxSpeed = 90, .minSpeed = 40 }, true);
+loadd(true, 700);
+chassis.turnToPoint(-11, -11,400);
+loadd(false, 50);
+chassis.moveToPose(-11, -11, 45, 1100, {.forwards = true,  .lead = 0.1, .maxSpeed = 60, .minSpeed = 20}, true);
+intakee(true, 1200);
+pros::delay(900);
+
+
+       //* DESCORE //
+chassis.moveToPose(-33, -41, 90, 1500, {.forwards= false,.horizontalDrift = 2, .lead = 0.1, .maxSpeed = 70, .minSpeed = 40 });
+armm(false, 800);
+chassis.moveToPose(-6, -39, 90, 1800, {.forwards = true, .lead = 0, .maxSpeed = 70, .minSpeed = 0 });
+
+
+pros::delay(5000);
+
 
 
 }
