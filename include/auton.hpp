@@ -40,6 +40,7 @@ extern void loadd();
 extern void armm();
 extern void goall();
 
+extern void opticheck();
 
 
 

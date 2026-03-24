@@ -56,9 +56,9 @@ while (true) {
     if (checkcolor) {
       double hue = opti.get_hue();
       if (190 < hue && hue < 210) {
-        gproll.move(-127);
-        pros::delay(1000);
         gproll.move(127);
+        pros::delay(1000);
+        gproll.move(-127);
       }
     }
     pros::delay(3);
@@ -395,7 +395,7 @@ chassis.setPose(-46,-15,180);
 gproll.move(-127);
 
         //* LOAD // 
-chassis.moveToPoint(-48, -38, 700);
+chassis.moveToPoint(-48, -38, 500);
 loadd(true, 300); 
 chassis.moveToPose(-63, -43, 270, 1200, {.horizontalDrift = 2, .lead = 0, .maxSpeed=70, .minSpeed=40, });
 pros::delay(500);
@@ -403,7 +403,7 @@ pros::delay(500);
         //* LONG GOAL //
 checkcolor = true;
 
-chassis.moveToPoint(-20,-45, 1000, {false, 70, 30}); 
+chassis.moveToPoint(-20,-46, 1000, {false, 60, 0}); 
 loadd(false, 50);
 chassis.waitUntilDone();
 arm.set_value(false);  
@@ -412,23 +412,37 @@ armm(true, 400);
 
         //* CUM 3 BLOCKS //
 
-chassis.moveToPose(-22, -20, 35, 1100, {.horizontalDrift = 2, .lead = 0, .maxSpeed = 90, .minSpeed = 40 }, true);
+chassis.moveToPose(-20, -20, 35, 1100, {.horizontalDrift = 2, .lead = 0.1, .maxSpeed = 90, .minSpeed = 0 }, true);
 loadd(true, 700);
-chassis.turnToPoint(-11, -11,400);
+//chassis.turnToPoint(-11, -11,400);
+//pros::delay(300);
+
+chassis.moveToPose(-11, -9, 40, 1100, {.forwards = true,  .lead = 0.1, .maxSpeed = 60, .minSpeed = 20}, true);
 loadd(false, 50);
-chassis.moveToPose(-11, -11, 45, 1100, {.forwards = true,  .lead = 0.1, .maxSpeed = 60, .minSpeed = 20}, true);
-intakee(true, 1200);
-pros::delay(900);
+intakee(false, 1200);
+chassis.waitUntilDone();
+gproll.move(127);
+pros::delay(1200);
 
 
        //* DESCORE //
 chassis.moveToPose(-33, -41, 90, 1500, {.forwards= false,.horizontalDrift = 2, .lead = 0.1, .maxSpeed = 70, .minSpeed = 40 });
 armm(false, 800);
-chassis.moveToPose(-6, -39, 90, 1800, {.forwards = true, .lead = 0, .maxSpeed = 70, .minSpeed = 0 });
-
+chassis.moveToPose(-6, -40, 90, 1800, {.forwards = true, .lead = 0, .maxSpeed = 70, .minSpeed = 0 });
+chassis.turnToHeading(75, 300);
 
 pros::delay(5000);
 
 
 
+}
+
+
+void opticheck(){
+    pros::Task color_checker(colorTask);
+    gproll.move(-127);
+    checkcolor = true;
+
+    pros::delay(15000);
+    
 }
