@@ -57,7 +57,7 @@ while (true) {
       double hue = opti.get_hue();
       if (190 < hue && hue < 210) {
         gproll.move(-127);
-        pros::delay(1500);
+        pros::delay(1000);
         gproll.move(127);
       }
     }
@@ -280,15 +280,10 @@ chassis.moveToPose(-20, 32, 270, 1500, {.forwards= false, .horizontalDrift = 2, 
 
 }
 
-
-
-
-
-
 void right_9blocks(){
 
-intake.set_value(true);
-arm.set_value(true);
+ intake.set_value(true);
+ arm.set_value(true);
 goal.set_value(true);
 
 pros::delay(500);
@@ -350,7 +345,7 @@ goal.set_value(true);
 pros::delay(500);
 
 
-//pros::Task color_checker(colorTask);
+pros::Task color_checker(colorTask);
 chassis.setPose(-50,-10,90);
 
     //* CUM 3 BLOCKS  //
@@ -375,10 +370,11 @@ pros::delay(1400);
 
 
     //*  DESCORE  //
-//chassis.moveToPoint(-40,-45, 1000, {true, 100}); 
-//chassis.turnToHeading(60, 500); 
+chassis.moveToPoint(-40,-45, 1000, {true, 70}); 
+chassis.turnToHeading(85, 500); 
+chassis.moveToPoint(-10, -40, 1500, {true, 80});
 //chassis.moveToPose(-38, -45, 270, 700, {true, 2, 0, 90, 0});
-chassis.moveToPose(-10, -38, 60, 1500, {true, 2, 0.2, 70, 0});
+chassis.moveToPose(-15, -37, 85, 1500, {.forwards =true, .lead = 0, .maxSpeed = 70, .minSpeed=0});
 //chassis.setBrakeMode(pros::E_MOTOR_BRAKE_HOLD);
 
 

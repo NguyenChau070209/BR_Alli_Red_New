@@ -241,7 +241,7 @@ void opcontrol() {
 	if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_UP)) {
 			
         //controller.print("Error: %f \n", chassis.getError());
-		right_7blocks();
+		right_down();
 		
 		}
     }
