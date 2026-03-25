@@ -116,50 +116,76 @@ void intake_con(){
 
 
 
+// Chọn auton bằng nút UP/DOWN/A trên controller
+// Gọi hàm này trong disabled() hoặc competition_initialize()
+void auton_selector_controller() {
+    // Mapping index -> tên ngắn gọn cho controller (max 16 ký tự/dòng)
+    const char* shortNames[] = {
+        "L9Blocks",
+        "L7Blocks",
+        "Left Up",
+        "R9Blocks",
+        "R7Blocks",
+        "Right Dn",
+        "PID Test",
+        "OptiChk "
+    };
+    const int COUNT = 8;
 
+    // Hiện màn hình ban đầu
+    controller.clear();
+    pros::delay(60);
+    controller.print(0, 0, "AUTON SELECT");
+    pros::delay(60);
+    controller.print(1, 0, "> %s", shortNames[autonSelection]);
+    pros::delay(60);
+    controller.print(2, 0, "UP/DN=doi  A=chon");
 
-void calibrate_pe(){
+    while (true) {
+        // UP - scroll lên
+        if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_UP)) {
+            autonSelection = (autonSelection - 1 + COUNT) % COUNT;
+            controller.clear();
+            pros::delay(60);
+            controller.print(0, 0, "AUTON SELECT");
+            pros::delay(60);
+            controller.print(1, 0, "> %s", shortNames[autonSelection]);
+            pros::delay(60);
+            controller.print(2, 0, "UP/DN=doi  A=chon");
+        }
 
-        // Hiển thị trạng thái calibrate trên Brain và Controller
-    pros::lcd::print(0, "Dang calibrate IMU...");
-    controller.print(0, 0, "Calibrating IMU...");
+        // DOWN - scroll xuống
+        if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_DOWN)) {
+            autonSelection = (autonSelection + 1) % COUNT;
+            controller.clear();
+            pros::delay(60);
+            controller.print(0, 0, "AUTON SELECT");
+            pros::delay(60);
+            controller.print(1, 0, "> %s", shortNames[autonSelection]);
+            pros::delay(60);
+            controller.print(2, 0, "UP/DN=doi  A=chon");
+        }
 
-    imu.reset();
-    while(imu.is_calibrating()) {
-        pros::delay(100);
+        // A - xác nhận
+        if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_A)) {
+            controller.rumble(".");
+            controller.clear();
+            pros::delay(60);
+            controller.print(0, 0, "DA CHON:");
+            pros::delay(60);
+            controller.print(1, 0, shortNames[autonSelection]);
+            // Cập nhật brain screen
+            lv_label_set_text_fmt(selectedLabel, "Chon: %s", autonNames[autonSelection]);
+            break;
+        }
+
+        pros::delay(50);  // Tránh spam nút
     }
-
-    // Sau khi calibrate xong
-    controller.rumble("..");
-    pros::lcd::print(1, "Calibrate done");
-    controller.print(1, 0, "Calibrate done");
-    pros::delay(2000);
-
-    // Xóa để quay về hiển thị mặc định
-    pros::lcd::clear();
-    controller.clear();
-
 }
 
-int autonSelection = -1;
-int selection = 0;
-
-void control_screen(){
-
-    controller.clear();
-    controller.print(0, 0, "Chon Auton");
-    if(selection == 0) controller.print(1, 0, "> Left");
-    if(selection == 1) controller.print(1, 0, "> Right");
-    if(selection == 2) controller.print(1, 0, "> Skills");
-    if(selection == 3) controller.print(1, 0, "> Defensive");
-    controller.print(2, 0, "Up/Down doi, A chon");
-
-}
-
-void brain_screen(){
-
-    pros::lcd::clear();
-    pros::lcd::print(0, "Chon Auton tren Brain:");
-    pros::lcd::print(1, "0=Left, 1=Right, 2=Skills, 3=Defensive");
-    
+Cách tích hợp vào disabled() trong main.cpp
+cppvoid disabled() {
+    // Cho phép chọn auton bằng controller khi robot bị disabled
+    // (thường là trước khi match bắt đầu)
+    auton_selector_controller();
 }

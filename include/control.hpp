@@ -24,3 +24,10 @@ extern void intake_con();
 extern void arm_con();
 extern void goal_con();
 extern void load_con();
+
+// Trong control.hpp
+extern int autonSelection;
+extern lv_obj_t* selectedLabel;
+extern const char* autonNames[];
+
+void auton_selector_controller();

@@ -1,4 +1,5 @@
 #include "lemlib/chassis/chassis.hpp"
+#include "liblvgl/widgets/buttonmatrix/lv_buttonmatrix.h"
 #include "pros/imu.hpp"
 #include "pros/motor_group.hpp"
 #include "pros/motors.h"
@@ -15,123 +16,115 @@
 #include "lemlib/api.hpp"
 #include "api.h"
 #include "pros/optical.hpp"
+#include "liblvgl/lvgl.h"
 
 
+// ==================== AUTON SELECTOR ====================
 
+// Danh sách auton
+const char* autonNames[] = {
+    "1. Left 9 Blocks",
+    "2. Left 7 Blocks",
+    "3. Left Up",
+    "4. Right 9 Blocks",
+    "5. Right 7 Blocks",
+    "6. Right Down",
+    "7. PID Test",
+    "8. Opti Check"
+};
+const int AUTON_COUNT = 8;
 
-/*
- * A callback function for LLEMU's center button.
- *
- * When this callback is fired, it will toggle line 2 of the LCD text between
- * "I was pressed!" and nothing.
- */
-void on_center_button() {
-	static bool pressed = false;
-	pressed = !pressed;
-	if (pressed) {
-		pros::lcd::set_text(2, "I was pressed!");
-	} else {
-		pros::lcd::clear_line(2);
-	}
+int autonSelection = 0;  // Auton đang được chọn (mặc định = 0)
+bool autonConfirmed = false;
+
+// LVGL objects
+lv_obj_t* btnMatrix = nullptr;
+lv_obj_t* selectedLabel = nullptr;
+
+// Callback khi bấm nút trên brain screen
+static void btnm_event_handler(lv_event_t* e) {
+    lv_obj_t* obj = lv_event_get_target_obj(e);
+    uint32_t id = lv_buttonmatrix_get_selected_button(obj);
+    if (id < AUTON_COUNT) {
+        autonSelection = (int)id;
+        autonConfirmed = true;
+        // Cập nhật label hiển thị
+        lv_label_set_text_fmt(selectedLabel, "Chon: %s", autonNames[autonSelection]);
+    }
 }
 
-/**
- * Runs initialization code. This occurs as soon as the program is started.
- *
- * All other competition modes are blocked by initialize; it is recommended
- * to keep execution time for this mode under a few seconds.
- */
+// Vẽ Brain Screen với LVGL
+void draw_brain_screen() {
+    lv_obj_clean(lv_scr_act());  // Xóa màn hình cũ
+
+    // Tiêu đề
+    lv_obj_t* title = lv_label_create(lv_scr_act());
+    lv_label_set_text(title, "=== AUTON SELECTOR ===");
+    lv_obj_align(title, LV_ALIGN_TOP_MID, 0, 5);
+
+    // Button matrix
+    static const char* btnm_map[] = {
+        "L9", "L7", "LUp", "\n",
+        "R9", "R7", "RDn", "\n",
+        "PID", "Opti", ""
+    };
+
+    btnMatrix = lv_btnmatrix_create(lv_scr_act());
+    lv_btnmatrix_set_map(btnMatrix, btnm_map);
+    lv_obj_set_size(btnMatrix, 460, 160);
+    lv_obj_align(btnMatrix, LV_ALIGN_TOP_MID, 0, 30);
+    lv_obj_add_event_cb(btnMatrix, btnm_event_handler, LV_EVENT_VALUE_CHANGED, NULL);
+
+    // Highlight nút đang chọn
+    lv_btnmatrix_set_btn_ctrl(btnMatrix, autonSelection, LV_BTNMATRIX_CTRL_CHECKED);
+
+    // Label hiển thị auton đã chọn
+    selectedLabel = lv_label_create(lv_scr_act());
+    lv_label_set_text_fmt(selectedLabel, "Chon: %s", autonNames[autonSelection]);
+    lv_obj_align(selectedLabel, LV_ALIGN_BOTTOM_MID, 0, -10);
+}
+
+// ==================== PROS CALLBACKS ====================
+
+void on_center_button() {
+    static bool pressed = false;
+    pressed = !pressed;
+    if (pressed) pros::lcd::set_text(2, "I was pressed!");
+    else pros::lcd::clear_line(2);
+}
+
 void initialize() {
-	
-	pros::lcd::initialize(); // initialize brain screen
-    //calibrate_pe();
+    pros::lcd::initialize();
     chassis.calibrate();
+
+    // Vẽ màn hình Brain
+    draw_brain_screen();
+
     pros::delay(20);
     controller.rumble(".");
-
-
 }
 
-/**
- * Runs while the robot is in the disabled state of Field Management System or
- * the VEX Competition Switch, following either autonomous or opcontrol. When
- * the robot is enabled, this task will exit.
- */
+void disabled() {}
 
- 
-
-
- 
-
-void disabled() {
-/*
-/*
-    control_screen();
-    brain_screen();
-
-
-
-    while(true) {
-        if(controller.get_digital(pros::E_CONTROLLER_DIGITAL_UP)) {
-            selection = (selection + 3) % 4;
-            control_screen();
-            pros::delay(300);
-        }
-        if(controller.get_digital(pros::E_CONTROLLER_DIGITAL_DOWN)) {
-            selection = (selection + 1) % 4;
-            control_screen();;
-            pros::delay(300);
-        }
-        if(controller.get_digital(pros::E_CONTROLLER_DIGITAL_A)) {
-            autonSelection = selection;
-            controller.clear();
-            controller.print(0, 0, "Da chon: %d", autonSelection);
-            pros::lcd::print(2, "Da chon: %d", autonSelection);
-            pros::delay(2000);
-            controller.clear();
-            break;
-        }
-        pros::delay(100);
-    }
-*/
-
-}
-
-/**
- * Runs after initialize(), and before autonomous when connected to the Field
- * Management System or the VEX Competition Switch. This is intended for
- * competition-specific initialization routines, such as an autonomous selector
- * on the LCD.
- *
- * This task will exit when the robot is enabled and autonomous or opcontrol
- * starts.
- */
 void competition_initialize() {}
 
-/**
- * Runs the user autonomous code. This function will be started in its own task
- * with the default priority and stack size whenever the robot is enabled via
- * the Field Management System or the VEX Competition Switch in the autonomous
- * mode. Alternatively, this function may be called in initialize or opcontrol
- * for non-competition testing purposes.
- *
- * If the robot is disabled or communications is lost, the autonomous task
- * will be stopped. Re-enabling the robot will restart the task, not re-start it
- * from where it left off.
- */
+// ==================== AUTONOMOUS ====================
+
 void autonomous() {
-/** 
- if(autonSelection == 0) {
-        // Code Left
-    } else if(autonSelection == 1) {
-        // Code Right
-    } else if(autonSelection == 2) {
-        // Code Skills
-    } else if(autonSelection == 3) {
-        // Code Defensive
+    switch (autonSelection) {
+        case 0: left_9blocks();  break;
+        case 1: left_7blocks();  break;
+        case 2: left_up();       break;
+        case 3: right_9blocks(); break;
+        case 4: right_7blocks(); break;
+        case 5: right_down();    break;
+        case 6: pid_test();      break;
+        case 7: opticheck();     break;
+        default: break;
     }
+
     controller.clear();
-    controller.print(0, 0, "Good luck Driver"); */
+    controller.print(0, 0, "Good luck Driver!");
 }
 
 void opcontrol() {
