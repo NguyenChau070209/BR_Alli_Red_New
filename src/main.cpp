@@ -146,7 +146,7 @@ void opcontrol() {
     bool lastDown = false;
 
     int ii;
-    bool lastRight=false;
+    bool lastRight=true;
 
     int iiii = 0;
     bool lastY = true;
@@ -161,7 +161,8 @@ void opcontrol() {
         chassis.arcade(leftY, rightX, true, 0.5);
         // delay to save resources
         pros::delay(10);
-        controller.print(1, 0, "theta: %2.f", chassis.getPose().theta);
+        
+        //controller.print(1, 0, "x:%f, y:%f, theta: %f", );
 		//button
 
 		
@@ -241,7 +242,7 @@ void opcontrol() {
 	if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_UP)) {
 			
         //controller.print("Error: %f \n", chassis.getError());
-		opticheck();
+		right_7blocks();
 		
 		}
     }

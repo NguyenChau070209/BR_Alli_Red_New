@@ -50,19 +50,19 @@ void intakee(bool mode, int time){
 bool checkcolor = true;
 
 void colorTask() {
+  opti.set_led_pwm(100);
   opti.set_integration_time(50); // đặt 1 lần ở đây
-
-while (true) {
-    if (checkcolor) {
+ 
+   while (checkcolor) {
       double hue = opti.get_hue();
-      if (190 < hue && hue < 210) {
+      if (205 < hue && hue < 220) {
         gproll.move(127);
         pros::delay(1000);
         gproll.move(-127);
       }
-    }
+    
     pros::delay(3);
-  }
+  } 
 }
 
 
@@ -288,7 +288,10 @@ goal.set_value(true);
 
 pros::delay(500);
 
-//pros::Task color_checker(colorTask);
+pros::Task color_checker(colorTask);
+
+
+
 chassis.setPose(-50,-10,90);
 
     //*   CUM 3 BLOCKS   *//
@@ -359,7 +362,7 @@ chassis.moveToPose(-72,-46, 270, 2400, {true, 2, 0.1, 80, 0} );
 pros::delay(500);
 
     //* LONG GOAL  //
-checkcolor = true;
+//checkcolor = true;
 
 chassis.moveToPoint(-30,-46, 1200, {false, 70}); 
 pros::delay(200);
@@ -370,11 +373,11 @@ pros::delay(1400);
 
 
     //*  DESCORE  //
-chassis.moveToPoint(-40,-45, 1000, {true, 70}); 
-chassis.turnToHeading(85, 500); 
-chassis.moveToPoint(-10, -40, 1500, {true, 80});
+//chassis.moveToPoint(-40,-45, 1000, {true, 70}); 
+//chassis.turnToHeading(85, 500); 
+chassis.moveToPose(-50, -58, 280, 1500, {true, 2, 0.1, 120, 40});
 //chassis.moveToPose(-38, -45, 270, 700, {true, 2, 0, 90, 0});
-chassis.moveToPose(-15, -37, 85, 1500, {.forwards =true, .lead = 0, .maxSpeed = 70, .minSpeed=0});
+chassis.moveToPose(-15, -57, 270, 1500, {.forwards =false, .lead = 0, .maxSpeed = 80, .minSpeed=0});
 //chassis.setBrakeMode(pros::E_MOTOR_BRAKE_HOLD);
 
 
@@ -389,21 +392,21 @@ arm.set_value(true);
 goal.set_value(true);
 
 pros::delay(500);
-pros::Task color_checker(colorTask);
+//pros::Task color_checker(colorTask);
 chassis.setPose(-46,-15,180);
 
 gproll.move(-127);
 
         //* LOAD // 
-chassis.moveToPoint(-48, -38, 500);
+chassis.moveToPoint(-48, -38, 700);
 loadd(true, 300); 
-chassis.moveToPose(-63, -43, 270, 1200, {.horizontalDrift = 2, .lead = 0, .maxSpeed=70, .minSpeed=40, });
+chassis.moveToPose(-63, -44, 270, 1200, {.horizontalDrift = 2, .lead = 0, .maxSpeed=80, .minSpeed=40, });
 pros::delay(500);
 
         //* LONG GOAL //
-checkcolor = true;
+//checkcolor = true;
 
-chassis.moveToPoint(-20,-46, 1000, {false, 60, 0}); 
+chassis.moveToPoint(-20,-45, 1000, {false, 60, 0}); 
 loadd(false, 50);
 chassis.waitUntilDone();
 arm.set_value(false);  
@@ -412,24 +415,24 @@ armm(true, 400);
 
         //* CUM 3 BLOCKS //
 
-chassis.moveToPose(-20, -20, 35, 1100, {.horizontalDrift = 2, .lead = 0.1, .maxSpeed = 90, .minSpeed = 0 }, true);
-loadd(true, 700);
+chassis.moveToPose(-23, -22, 35, 1000, {.horizontalDrift = 2, .lead = 0.1, .maxSpeed = 90, .minSpeed = 0 }, true);
+//loadd(true, 1100);
 //chassis.turnToPoint(-11, -11,400);
 //pros::delay(300);
 
-chassis.moveToPose(-11, -9, 40, 1100, {.forwards = true,  .lead = 0.1, .maxSpeed = 60, .minSpeed = 20}, true);
-loadd(false, 50);
-intakee(false, 1200);
+chassis.moveToPose(-11, -9, 40, 1000, {.forwards = true,  .lead = 0.1, .maxSpeed = 60, .minSpeed = 20}, true);
+//loadd(false, 50);
+intakee(false, 1000);
 chassis.waitUntilDone();
-gproll.move(127);
+gproll.move(80);
 pros::delay(1200);
 
 
        //* DESCORE //
-chassis.moveToPose(-33, -41, 90, 1500, {.forwards= false,.horizontalDrift = 2, .lead = 0.1, .maxSpeed = 70, .minSpeed = 40 });
+chassis.moveToPose(-36, -40, 90, 1500, {.forwards= false,.horizontalDrift = 2, .lead = 0.1, .maxSpeed = 70, .minSpeed = 40 });
 armm(false, 800);
-chassis.moveToPose(-6, -40, 90, 1800, {.forwards = true, .lead = 0, .maxSpeed = 70, .minSpeed = 0 });
-chassis.turnToHeading(75, 300);
+chassis.moveToPose(-6, -38, 95, 1800, {.forwards = true, .lead = 0, .maxSpeed = 70, .minSpeed = 0 });
+chassis.turnToHeading(60, 700);
 
 pros::delay(5000);
 
@@ -439,10 +442,12 @@ pros::delay(5000);
 
 
 void opticheck(){
+     gproll.move(-127);
     pros::Task color_checker(colorTask);
-    gproll.move(-127);
-    checkcolor = true;
+   
+    //checkcolor = true;
 
     pros::delay(15000);
+
     
 }
