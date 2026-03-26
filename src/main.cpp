@@ -112,16 +112,9 @@ void initialize() {
 
 void disabled() {
     // Hiện auton đang được chọn trên controller (cập nhật mỗi khi brain thay đổi)
-    int lastShown = -1;
+   
     while (true) {
-        if (autonSelection != lastShown) {
-            controller.clear();
-            pros::delay(65);
-            controller.print(0, 0, "Auton da chon:");
-            pros::delay(65);
-            controller.print(1, 0, autonNames[autonSelection]);
-            lastShown = autonSelection;
-        }
+
         pros::delay(100);
     }
 }
@@ -153,16 +146,8 @@ void autonomous() {
 
 void opcontrol() {
 
-    
+     int lastShown = -1;
 
-    //! CONTROLLER CODE CHOOSING
-    // Hiện auton đã chọn trên controller khi bắt đầu opcontrol
-    //controller.clear();
-    pros::delay(50);
-    //controller.print(0, 0, "Auton: %d", autonSelection);
-    //pros::delay(15000);
-    controller.clear();
-    controller.rumble(" ");
 
     //! VARIABLE
     intake.set_value(true);
@@ -181,6 +166,14 @@ void opcontrol() {
     bool lastY = true;
 
     while (true) {
+
+            //! CONTROLLER CODE CHOOSING
+        if (autonSelection != lastShown) {
+        controller.print(1, 0, autonNames[autonSelection]);
+            lastShown = autonSelection;
+        }
+
+
         chassis.setBrakeMode(pros::E_MOTOR_BRAKE_COAST);
         // get joystick positions
         int leftY = controller.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y);
