@@ -34,35 +34,34 @@ const char* autonNames[] = {
 };
 const int AUTON_COUNT = 8;
 
-int autonSelection = 0;  // Auton đang được chọn (mặc định = 0)
-bool autonConfirmed = false;
+
 
 // LVGL objects
 lv_obj_t* btnMatrix = nullptr;
 lv_obj_t* selectedLabel = nullptr;
 
-// Callback khi bấm nút trên brain screen
+// Callback brain — chỉ cần set biến, controller loop sẽ tự redraw
 static void btnm_event_handler(lv_event_t* e) {
     lv_obj_t* obj = lv_event_get_target_obj(e);
     uint32_t id = lv_buttonmatrix_get_selected_button(obj);
-    if (id < AUTON_COUNT) {
+    if (id < (uint32_t)AUTON_COUNT) {
+        lv_buttonmatrix_clear_button_ctrl(obj, autonSelection, LV_BUTTONMATRIX_CTRL_CHECKED);
         autonSelection = (int)id;
         autonConfirmed = true;
-        // Cập nhật label hiển thị
+        lv_buttonmatrix_set_button_ctrl(obj, autonSelection, LV_BUTTONMATRIX_CTRL_CHECKED);
         lv_label_set_text_fmt(selectedLabel, "Chon: %s", autonNames[autonSelection]);
+        // Không cần đụng controller ở đây — loop trong auton_selector_controller() tự detect
     }
 }
 
 // Vẽ Brain Screen với LVGL
 void draw_brain_screen() {
-    lv_obj_clean(lv_screen_active());  // Xóa màn hình cũ
+        lv_obj_clean(lv_screen_active());
 
-    // Tiêu đề
     lv_obj_t* title = lv_label_create(lv_screen_active());
     lv_label_set_text(title, "=== AUTON SELECTOR ===");
     lv_obj_align(title, LV_ALIGN_TOP_MID, 0, 5);
 
-    // Button matrix
     static const char* btnm_map[] = {
         "L9", "L7", "LUp", "\n",
         "R9", "R7", "RDn", "\n",
@@ -73,12 +72,17 @@ void draw_brain_screen() {
     lv_buttonmatrix_set_map(btnMatrix, btnm_map);
     lv_obj_set_size(btnMatrix, 460, 160);
     lv_obj_align(btnMatrix, LV_ALIGN_TOP_MID, 0, 30);
+
+    // Bật checkable cho TẤT CẢ các nút trước
+    for (int i = 0; i < AUTON_COUNT; i++) {
+        lv_buttonmatrix_set_button_ctrl(btnMatrix, i, LV_BUTTONMATRIX_CTRL_CHECKABLE);
+    }
+
     lv_obj_add_event_cb(btnMatrix, btnm_event_handler, LV_EVENT_VALUE_CHANGED, NULL);
 
-    // Highlight nút đang chọn
+    // Highlight nút mặc định
     lv_buttonmatrix_set_button_ctrl(btnMatrix, autonSelection, LV_BUTTONMATRIX_CTRL_CHECKED);
 
-    // Label hiển thị auton đã chọn
     selectedLabel = lv_label_create(lv_screen_active());
     lv_label_set_text_fmt(selectedLabel, "Chon: %s", autonNames[autonSelection]);
     lv_obj_align(selectedLabel, LV_ALIGN_BOTTOM_MID, 0, -10);
@@ -105,10 +109,12 @@ void initialize() {
 }
 
 void disabled() {
-     auton_selector_controller();
+     
 }
 
-void competition_initialize() {}
+void competition_initialize() {
+    auton_selector_controller();
+}
 
 // ==================== AUTONOMOUS ====================
 
@@ -130,6 +136,8 @@ void autonomous() {
 }
 
 void opcontrol() {
+
+    
 
     //! CONTROLLER CODE CHOOSING
     // Hiện auton đã chọn trên controller khi bắt đầu opcontrol

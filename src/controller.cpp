@@ -119,68 +119,90 @@ void intake_con(){
 // Chọn auton bằng nút UP/DOWN/A trên controller
 // Gọi hàm này trong disabled() hoặc competition_initialize()
 
+// ==================== AUTON SELECTOR CONTROLLER ====================
+    int autonSelection = 0;  // Auton đang được chọn (mặc định = 0)
+    bool autonConfirmed = false;
+
 void auton_selector_controller() {
-    // Mapping index -> tên ngắn gọn cho controller (max 16 ký tự/dòng)
     const char* shortNames[] = {
-        "L9Blocks",
-        "L7Blocks",
-        "Left Up",
-        "R9Blocks",
-        "R7Blocks",
-        "Right Dn",
-        "PID Test",
-        "OptiChk "
+        "L9 Blocks",
+        "L7 Blocks", 
+        "Left Up   ",
+        "R9 Blocks ",
+        "R7 Blocks ",
+        "Right Down",
+        "PID Test  ",
+        "OptiCheck ",
     };
     const int COUNT = 8;
 
-    // Hiện màn hình ban đầu
-    controller.clear();
-    pros::delay(60);
-    controller.print(0, 0, "AUTON SELECT");
-    pros::delay(60);
-    controller.print(1, 0, "> %s", shortNames[autonSelection]);
-    pros::delay(60);
-    controller.print(2, 0, "UP/DN=doi  A=chon");
+    int lastDisplayedSelection = -1;  // Theo dõi thay đổi từ brain
+    bool lastConfirmed = false;
+
+    // Helper: vẽ lại controller
+    auto redraw_controller = [&]() {
+        controller.clear();
+        pros::delay(65);
+        if (autonConfirmed) {
+            controller.print(0, 0, "DA CHON:");
+            pros::delay(65);
+            controller.print(1, 0, shortNames[autonSelection]);
+            pros::delay(65);
+            controller.print(2, 0, "A=doi lai");
+        } else {
+            controller.print(0, 0, "AUTON SELECT");
+            pros::delay(65);
+            controller.print(1, 0, "> %s", shortNames[autonSelection]);
+            pros::delay(65);
+            controller.print(2, 0, "UP/DN  A=chon");
+        }
+        lastDisplayedSelection = autonSelection;
+        lastConfirmed = autonConfirmed;
+    };
+
+    redraw_controller();  // Vẽ lần đầu
 
     while (true) {
-        // UP - scroll lên
+
+        // ── Đồng bộ nếu brain thay đổi ──
+        if (autonSelection != lastDisplayedSelection || autonConfirmed != lastConfirmed) {
+            redraw_controller();
+        }
+
+        // ── UP: scroll lên ──
         if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_UP)) {
             autonSelection = (autonSelection - 1 + COUNT) % COUNT;
-            controller.clear();
-            pros::delay(60);
-            controller.print(0, 0, "AUTON SELECT");
-            pros::delay(60);
-            controller.print(1, 0, "> %s", shortNames[autonSelection]);
-            pros::delay(60);
-            controller.print(2, 0, "UP/DN=doi  A=chon");
+            autonConfirmed = false;
+            // Sync brain highlight
+            lv_buttonmatrix_clear_button_ctrl(btnMatrix, (autonSelection + 1) % COUNT, LV_BUTTONMATRIX_CTRL_CHECKED);
+            lv_buttonmatrix_set_button_ctrl(btnMatrix, autonSelection, LV_BUTTONMATRIX_CTRL_CHECKED);
+            lv_label_set_text_fmt(selectedLabel, "Chon: %s", autonNames[autonSelection]);
+            redraw_controller();
         }
 
-        // DOWN - scroll xuống
+        // ── DOWN: scroll xuống ──
         if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_DOWN)) {
             autonSelection = (autonSelection + 1) % COUNT;
-            controller.clear();
-            pros::delay(60);
-            controller.print(0, 0, "AUTON SELECT");
-            pros::delay(60);
-            controller.print(1, 0, "> %s", shortNames[autonSelection]);
-            pros::delay(60);
-            controller.print(2, 0, "UP/DN=doi  A=chon");
-        }
-
-        // A - xác nhận
-        if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_A)) {
-            controller.rumble(".");
-            controller.clear();
-            pros::delay(60);
-            controller.print(0, 0, "DA CHON:");
-            pros::delay(60);
-            controller.print(1, 0, shortNames[autonSelection]);
-            // Cập nhật brain screen
+            autonConfirmed = false;
+            // Sync brain highlight
+            lv_buttonmatrix_clear_button_ctrl(btnMatrix, (autonSelection - 1 + COUNT) % COUNT, LV_BUTTONMATRIX_CTRL_CHECKED);
+            lv_buttonmatrix_set_button_ctrl(btnMatrix, autonSelection, LV_BUTTONMATRIX_CTRL_CHECKED);
             lv_label_set_text_fmt(selectedLabel, "Chon: %s", autonNames[autonSelection]);
-            break;
+            redraw_controller();
         }
 
-        pros::delay(50);  // Tránh spam nút
+        // ── A: confirm hoặc đổi lại ──
+        if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_A)) {
+            if (autonConfirmed) {
+                // Bấm A lần 2 = cho chọn lại
+                autonConfirmed = false;
+            } else {
+                autonConfirmed = true;
+                controller.rumble(". .");
+            }
+            redraw_controller();
+        }
+
+        pros::delay(50);
     }
 }
-

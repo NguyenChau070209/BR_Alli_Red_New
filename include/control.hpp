@@ -17,7 +17,10 @@ void brain_screen();
 
 extern int selection;
 extern int autonSelection;
-
+extern int autonSelection;
+extern bool autonConfirmed;
+extern lv_obj_t* btnMatrix;
+extern lv_obj_t* selectedLabel;
 
 extern void motorgr_con();
 extern void intake_con();
@@ -31,3 +34,4 @@ extern lv_obj_t* selectedLabel;
 extern const char* autonNames[];
 
 extern void auton_selector_controller();
+
