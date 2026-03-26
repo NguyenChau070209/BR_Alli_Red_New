@@ -111,18 +111,18 @@ void initialize() {
 
 
 void disabled() {
-    // Hiện auton đang được chọn trên controller (cập nhật mỗi khi brain thay đổi)
-   
-    while (true) {
-
-        pros::delay(100);
-    }
 }
 
 
 
 void competition_initialize() {
-   
+    int lastShown = -1;
+    //! CONTROLLER CODE CHOOSING
+        if (autonSelection != lastShown) {
+        controller.print(0, 0, autonNames[autonSelection]);
+            lastShown = autonSelection;
+        }
+
 }
 
 // ==================== AUTONOMOUS ====================
@@ -140,13 +140,12 @@ void autonomous() {
         default: break;
     }
 
-    controller.clear();
-    controller.print(0, 0, "Good luck Driver!");
+
 }
 
 void opcontrol() {
 
-     int lastShown = -1;
+
 
 
     //! VARIABLE
@@ -167,11 +166,6 @@ void opcontrol() {
 
     while (true) {
 
-            //! CONTROLLER CODE CHOOSING
-        if (autonSelection != lastShown) {
-        controller.print(1, 0, autonNames[autonSelection]);
-            lastShown = autonSelection;
-        }
 
 
         chassis.setBrakeMode(pros::E_MOTOR_BRAKE_COAST);
@@ -183,8 +177,8 @@ void opcontrol() {
         // delay to save resources
         pros::delay(10);
         
-        //controller.print(1, 0, "x:%f, y:%f, theta: %f", );
-		//button
+        controller.print(0, 0, "Good luck Driver!");
+ 
 
 		
     //! MOTOR GROUP //!

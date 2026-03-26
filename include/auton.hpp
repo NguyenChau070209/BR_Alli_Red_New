@@ -39,6 +39,7 @@ extern void colorTask();
 extern void loadd();
 extern void armm();
 extern void goall();
+extern void pre_auton_piston();
 
 extern void opticheck();
 

@@ -65,48 +65,26 @@ void colorTask() {
   } 
 }
 
-
-
-
-void pid_test(){
- /*/ chassis.turnToHeading(90, 1000);
-  pros::delay(2000);
-  chassis.turnToHeading(0, 1000);*/
-
-  chassis.moveToPoint(0, 20, 700);
-  chassis.turnToPoint(20, 20, 700);
-
-  chassis.moveToPoint(20, 20, 700);
-  chassis.turnToPoint(20, 0, 700);
-
-  chassis.moveToPoint(20, 0, 700);
-  chassis.turnToPoint(0, 0, 700);
-
-  chassis.moveToPoint(0, 0, 700);
-  chassis.turnToPoint(0, 20, 700);
-
-
-
-  pros::delay(20);
-
-
+void pre_auton_piston(){
+    intake.set_value(true);
+    arm.set_value(true);
+    goal.set_value(true);
 }
+
+
+
 
 void left_9blocks(){
 
-intake.set_value(true);
-arm.set_value(true);
-goal.set_value(true);
-
-pros::delay(500);
-
+pre_auton_piston();
 pros::Task color_checker(colorTask);
+
 chassis.setPose(-50,10,90);
 
     //*   CUM 3 BLOCKS   *//
 
 gproll.move(-127);
-chassis.turnToPoint(-25, 22, 700);
+//chassis.turnToPoint(-25, 22, 700); //* remove turn
 chassis.moveToPoint(-23, 22, 700, {true}, true);   
 loadd(true, 500);
 
@@ -137,8 +115,9 @@ chassis.moveToPoint(-28,45, 1400, {false, 70});
 chassis.waitUntilDone();
 arm.set_value(false);  
 
-pros::delay(1800);
+pros::delay(2000);
 chassis.moveToPoint(-38, 45, 500, {true}, true);
+gproll.move(0);
 armm(true, 20);
 chassis.moveToPoint(-28, 45, 500, {false});
 chassis.setBrakeMode(pros::E_MOTOR_BRAKE_HOLD);
@@ -151,11 +130,8 @@ chassis.setBrakeMode(pros::E_MOTOR_BRAKE_HOLD);
 
 void left_up(){
 
-intake.set_value(true);
-arm.set_value(true);
-goal.set_value(true);
+pre_auton_piston();
 
-pros::delay(500);
 pros::Task color_checker(colorTask);
 chassis.setPose(-46,15,0);
 
@@ -189,6 +165,7 @@ loadd(false, 50);
 
        //* DESCORE //
 chassis.moveToPose(-33, 41, 270, 1500, {.horizontalDrift = 2, .lead = 0.1, .maxSpeed = 70, .minSpeed = 40 });
+gproll.move(0);
 armm(false, 800);
 chassis.moveToPose(-6, 39, 270, 1800, {.forwards = false, .lead = 0, .maxSpeed = 70, .minSpeed = 0 });
 
@@ -202,50 +179,9 @@ pros::delay(5000);
 
 void left_7blocks(){
 
-intake.set_value(true);
-arm.set_value(true);
-goal.set_value(true);
-
-pros::delay(500);
-
-/*chassis.setPose(-50,10,90);
-
-    //*   CUM 3 BLOCKS   //
-
-gproll.move(-127);
-chassis.turnToPoint(-25, 22, 700);
-chassis.moveToPoint(-23, 22, 700);   
-loadd(true, 500);
-
-    //*   LOAD     //
-
-//chassis.turnToPoint(-37, 35, 700);
-
-chassis.moveToPose(-56, 44, 270, 1500, {true, 2, 0.1, 70, 30});
-/*
-chassis.turnToPoint(-57,44, 500);
- // LOAD /
- //chassis.moveToPoint(-68,43, 1800, {true, 50, 20} );
- chassis.moveToPose(-70, 45, 270, 1500, {true, 2, 0, 70, 30});
-
-pros::delay(500);
-
-
-    //*   LONG GOAL //
-chassis.moveToPoint(-22,44, 700, {false, 70}); 
-chassis.waitUntilDone();
-arm.set_value(false); 
-
-pros::delay(1500);
-
-chassis.moveToPose(-48, 33, 270, 1000, {.horizontalDrift = 2, .lead = 0.2, .maxSpeed = 80, .minSpeed = 30});
-chassis.turnToHeading(280, 800);
-chassis.moveToPose(-20, 32, 270, 1500, {.forwards= false, .horizontalDrift = 2, .lead = 0, .maxSpeed = 80, .minSpeed = 50});
-
-chassis.setBrakeMode(pros::E_MOTOR_BRAKE_HOLD);
-pros::delay(5000); */
-
+pre_auton_piston();
 pros::Task color_checker(colorTask);
+
 chassis.setPose(-50,10,90);
 
     //* CUM 3 BLOCKS  //
@@ -269,29 +205,21 @@ pros::delay(1400);
 
     //*  DESCORE  //
 chassis.moveToPose(-50,33, 260, 1500, {.forwards=true, .maxSpeed = 120, .minSpeed = 40}); 
+gproll.move(0);
 chassis.moveToPose(-13, 35, 290, 1500, {.forwards=false, .lead=0, .maxSpeed=90, .minSpeed= 30});
 chassis.turnToHeading(290, 500);
 chassis.setBrakeMode(pros::E_MOTOR_BRAKE_HOLD);
 
-/*
-chassis.moveToPose(-48, 33, 270, 1000, {.horizontalDrift = 2, .lead = 0.2, .maxSpeed = 80, .minSpeed = 30});
-chassis.turnToHeading(280, 800);
-chassis.moveToPose(-20, 32, 270, 1500, {.forwards= false, .horizontalDrift = 2, .lead = 0, .maxSpeed = 80, .minSpeed = 50});*/
+
 
 
 }
 
 void right_9blocks(){
 
- intake.set_value(true);
- arm.set_value(true);
-goal.set_value(true);
-
-pros::delay(500);
+pre_auton_piston();
 
 pros::Task color_checker(colorTask);
-
-
 
 chassis.setPose(-50,-10,90);
 
@@ -301,7 +229,6 @@ gproll.move(-127);
 chassis.turnToPoint(-23, -22, 700);
 chassis.moveToPoint(-21, -22, 700, {true}, true);   
 loadd(true, 500);
-
 
 
     //*   CUM 2 BLOCKS   *//
@@ -331,6 +258,7 @@ arm.set_value(false);
 
 pros::delay(2000);
 chassis.moveToPoint(-38, -48, 500, {true}, true);
+gproll.move(0);
 armm(true, 20);
 chassis.moveToPoint(-28, -48, 500, {false});
 chassis.setBrakeMode(pros::E_MOTOR_BRAKE_HOLD);
@@ -342,12 +270,7 @@ chassis.setBrakeMode(pros::E_MOTOR_BRAKE_HOLD);
 
 void right_7blocks(){
 
-intake.set_value(true);
-arm.set_value(true);
-goal.set_value(true);
-
-pros::delay(500);
-
+pre_auton_piston();
 
 pros::Task color_checker(colorTask);
 chassis.setPose(-50,-10,90);
@@ -377,7 +300,7 @@ pros::delay(1600);
 //chassis.moveToPoint(-40,-45, 1000, {true, 70}); 
 //chassis.turnToHeading(85, 500); 
 chassis.moveToPose(-50, -57, 280, 1500, {true, 2, 0.1, 120, 40});
-//chassis.moveToPose(-38, -45, 270, 700, {true, 2, 0, 90, 0});
+gproll.move(0);
 chassis.moveToPose(-10, -56, 270, 1500, {.forwards =false, .lead = 0, .maxSpeed = 80, .minSpeed=0});
 chassis.turnToHeading(290, 500);
 chassis.setBrakeMode(pros::E_MOTOR_BRAKE_HOLD);
@@ -389,11 +312,8 @@ chassis.setBrakeMode(pros::E_MOTOR_BRAKE_HOLD);
 
 void right_down(){
 
-intake.set_value(true);
-arm.set_value(true);
-goal.set_value(true);
+pre_auton_piston();
 
-pros::delay(500);
 pros::Task color_checker(colorTask);
 chassis.setPose(-46,-15,180);
 
@@ -448,10 +368,7 @@ pros::delay(5000);
 void opticheck(){
      gproll.move(-127);
     pros::Task color_checker(colorTask);
-   
     //checkcolor = true;
-
     pros::delay(15000);
 
-    
 }
