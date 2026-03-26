@@ -30,4 +30,4 @@ extern int autonSelection;
 extern lv_obj_t* selectedLabel;
 extern const char* autonNames[];
 
-void auton_selector_controller();
+extern void auton_selector_controller();

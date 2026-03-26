@@ -118,6 +118,7 @@ void intake_con(){
 
 // Chọn auton bằng nút UP/DOWN/A trên controller
 // Gọi hàm này trong disabled() hoặc competition_initialize()
+
 void auton_selector_controller() {
     // Mapping index -> tên ngắn gọn cho controller (max 16 ký tự/dòng)
     const char* shortNames[] = {
@@ -183,9 +184,3 @@ void auton_selector_controller() {
     }
 }
 
-Cách tích hợp vào disabled() trong main.cpp
-cppvoid disabled() {
-    // Cho phép chọn auton bằng controller khi robot bị disabled
-    // (thường là trước khi match bắt đầu)
-    auton_selector_controller();
-}

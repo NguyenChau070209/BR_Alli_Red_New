@@ -55,10 +55,10 @@ static void btnm_event_handler(lv_event_t* e) {
 
 // Vẽ Brain Screen với LVGL
 void draw_brain_screen() {
-    lv_obj_clean(lv_scr_act());  // Xóa màn hình cũ
+    lv_obj_clean(lv_screen_active());  // Xóa màn hình cũ
 
     // Tiêu đề
-    lv_obj_t* title = lv_label_create(lv_scr_act());
+    lv_obj_t* title = lv_label_create(lv_screen_active());
     lv_label_set_text(title, "=== AUTON SELECTOR ===");
     lv_obj_align(title, LV_ALIGN_TOP_MID, 0, 5);
 
@@ -69,17 +69,17 @@ void draw_brain_screen() {
         "PID", "Opti", ""
     };
 
-    btnMatrix = lv_btnmatrix_create(lv_scr_act());
-    lv_btnmatrix_set_map(btnMatrix, btnm_map);
+    btnMatrix = lv_buttonmatrix_create(lv_screen_active());
+    lv_buttonmatrix_set_map(btnMatrix, btnm_map);
     lv_obj_set_size(btnMatrix, 460, 160);
     lv_obj_align(btnMatrix, LV_ALIGN_TOP_MID, 0, 30);
     lv_obj_add_event_cb(btnMatrix, btnm_event_handler, LV_EVENT_VALUE_CHANGED, NULL);
 
     // Highlight nút đang chọn
-    lv_btnmatrix_set_btn_ctrl(btnMatrix, autonSelection, LV_BTNMATRIX_CTRL_CHECKED);
+    lv_buttonmatrix_set_button_ctrl(btnMatrix, autonSelection, LV_BUTTONMATRIX_CTRL_CHECKED);
 
     // Label hiển thị auton đã chọn
-    selectedLabel = lv_label_create(lv_scr_act());
+    selectedLabel = lv_label_create(lv_screen_active());
     lv_label_set_text_fmt(selectedLabel, "Chon: %s", autonNames[autonSelection]);
     lv_obj_align(selectedLabel, LV_ALIGN_BOTTOM_MID, 0, -10);
 }
@@ -104,7 +104,9 @@ void initialize() {
     controller.rumble(".");
 }
 
-void disabled() {}
+void disabled() {
+     auton_selector_controller();
+}
 
 void competition_initialize() {}
 
@@ -129,6 +131,15 @@ void autonomous() {
 
 void opcontrol() {
 
+    //! CONTROLLER CODE CHOOSING
+    // Hiện auton đã chọn trên controller khi bắt đầu opcontrol
+    controller.clear();
+    pros::delay(50);
+    controller.print(0, 0, "Auton: %d", autonSelection);
+    pros::delay(1000);
+    controller.clear();
+
+    //! VARIABLE
     intake.set_value(true);
     chassis.setBrakeMode(pros::E_MOTOR_BRAKE_COAST);
 
@@ -143,8 +154,7 @@ void opcontrol() {
 
     int iiii = 0;
     bool lastY = true;
- // controller
-    // loop to continuously update motors
+
     while (true) {
         chassis.setBrakeMode(pros::E_MOTOR_BRAKE_COAST);
         // get joystick positions
