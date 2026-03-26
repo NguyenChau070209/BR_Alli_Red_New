@@ -120,8 +120,7 @@ void intake_con(){
 // Gọi hàm này trong disabled() hoặc competition_initialize()
 
 // ==================== AUTON SELECTOR CONTROLLER ====================
-    int autonSelection = 0;  // Auton đang được chọn (mặc định = 0)
-    bool autonConfirmed = false;
+
 
 void auton_selector_controller() {
     const char* shortNames[] = {

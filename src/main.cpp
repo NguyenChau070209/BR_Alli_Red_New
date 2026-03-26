@@ -34,7 +34,8 @@ const char* autonNames[] = {
 };
 const int AUTON_COUNT = 8;
 
-
+    int autonSelection = 0;  // Auton đang được chọn (mặc định = 0)
+    bool autonConfirmed = false;
 
 // LVGL objects
 lv_obj_t* btnMatrix = nullptr;
@@ -59,13 +60,13 @@ void draw_brain_screen() {
         lv_obj_clean(lv_screen_active());
 
     lv_obj_t* title = lv_label_create(lv_screen_active());
-    lv_label_set_text(title, "=== AUTON SELECTOR ===");
+    lv_label_set_text(title, "=== EDS_BUNREAL ===");
     lv_obj_align(title, LV_ALIGN_TOP_MID, 0, 5);
 
     static const char* btnm_map[] = {
-        "L9", "L7", "LUp", "\n",
-        "R9", "R7", "RDn", "\n",
-        "PID", "Opti", ""
+        "Left_9", "Left_7", "Left_Up", "\n",
+        "Right_9", "Right_7", "Right_down", "\n",
+        "\n", "\n", ""
     };
 
     btnMatrix = lv_buttonmatrix_create(lv_screen_active());
@@ -108,12 +109,27 @@ void initialize() {
     controller.rumble(".");
 }
 
+
 void disabled() {
-     
+    // Hiện auton đang được chọn trên controller (cập nhật mỗi khi brain thay đổi)
+    int lastShown = -1;
+    while (true) {
+        if (autonSelection != lastShown) {
+            controller.clear();
+            pros::delay(65);
+            controller.print(0, 0, "Auton da chon:");
+            pros::delay(65);
+            controller.print(1, 0, autonNames[autonSelection]);
+            lastShown = autonSelection;
+        }
+        pros::delay(100);
+    }
 }
 
+
+
 void competition_initialize() {
-    auton_selector_controller();
+   
 }
 
 // ==================== AUTONOMOUS ====================
@@ -141,11 +157,12 @@ void opcontrol() {
 
     //! CONTROLLER CODE CHOOSING
     // Hiện auton đã chọn trên controller khi bắt đầu opcontrol
-    controller.clear();
+    //controller.clear();
     pros::delay(50);
-    controller.print(0, 0, "Auton: %d", autonSelection);
-    pros::delay(1000);
+    //controller.print(0, 0, "Auton: %d", autonSelection);
+    //pros::delay(15000);
     controller.clear();
+    controller.rumble(" ");
 
     //! VARIABLE
     intake.set_value(true);
@@ -250,12 +267,12 @@ void opcontrol() {
     }
         
     //! TEST CODE
-	if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_UP)) {
+	/*if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_UP)) {
 			
         //controller.print("Error: %f \n", chassis.getError());
 		right_down();
 		
 		}
-    }
+    } */
 
-}
+} }

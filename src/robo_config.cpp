@@ -97,13 +97,13 @@ lemlib::OdomSensors sensors(&vertical, // vertical tracking wheel
 // input curve for throttle input during driver control
 lemlib::ExpoDriveCurve throttleCurve(0, // joystick deadband out of 127
                                      0, // minimum output where drivetrain will move out of 127
-                                     1.01 // expo curve gain
+                                     0 // expo curve gain
 );
 
 // input curve for steer input during driver control
 lemlib::ExpoDriveCurve steerCurve(0, // joystick deadband out of 127
                                   0, // minimum output where drivetrain will move out of 127
-                                  1.008 // expo curve gain
+                                  0 // expo curve gain
 );
 
 
