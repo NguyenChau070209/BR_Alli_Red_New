@@ -128,6 +128,15 @@ void competition_initialize() {
 // ==================== AUTONOMOUS ====================
 
 void autonomous() {
+
+        int lastShown = -1;
+    //! CONTROLLER CODE CHOOSING
+        if (autonSelection != lastShown) {
+        controller.print(0, 0, autonNames[autonSelection]);
+            lastShown = autonSelection;
+        }
+
+
     switch (autonSelection) {
         case 0: left_9blocks();  break;
         case 1: left_7blocks();  break;
