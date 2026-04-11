@@ -12,11 +12,11 @@
 #include "auton.hpp"
 #include "pros/rtos.hpp"
 #include "robo_config.hpp"
-#include "control.hpp"
 #include "lemlib/api.hpp"
 #include "api.h"
 #include "pros/optical.hpp"
 #include "liblvgl/lvgl.h"
+#include "func.hpp"
 
 
 // ==================== AUTON SELECTOR ====================
@@ -65,7 +65,7 @@ void draw_brain_screen() {
 
     static const char* btnm_map[] = {
         "Left_9", "Left_7", "Left_Up", "\n",
-        "Right_9", "Right_7", "Right_down", "\n",
+        "Right_9", "Right_7", "Right_down", "awp",
         "\n", "\n", ""
     };
 
@@ -119,7 +119,7 @@ void competition_initialize() {
     int lastShown = -1;
     //! CONTROLLER CODE CHOOSING
         if (autonSelection != lastShown) {
-        controller.print(0, 0, autonNames[autonSelection]);
+        //controller.print(0, 0, autonNames[autonSelection]);
             lastShown = autonSelection;
         }
 
@@ -144,8 +144,8 @@ void autonomous() {
         case 3: right_9blocks(); break;
         case 4: right_7blocks(); break;
         case 5: right_down();    break;
-        case 6: pid_test();      break;
-        case 7: opticheck();     break;
+        case 6: awp();      break;
+        case 7: ;     break;
         default: break;
     }
 
@@ -161,17 +161,10 @@ void opcontrol() {
     intake.set_value(true);
     chassis.setBrakeMode(pros::E_MOTOR_BRAKE_COAST);
 
-	int n;
-    bool lastL2=false;
-
-    int i;
-    bool lastDown = false;
-
-    int ii=0;
-    bool lastRight=false;
-
-    int iiii = 0;
-    bool lastY = true;
+	bool toggleDescoreMid = false;
+    bool toggleIndexer = true;
+    bool toggleLoad = false;
+    bool toggleArm = true;
 
     while (true) {
 
@@ -198,77 +191,49 @@ void opcontrol() {
         + B - lowwer mid */
 
     if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_R2)){
-      gproll.move(-127);
+      gproll(-127,-127);
     } else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_R1)) {
-      gproll.move(127);
+      gproll(127,127);
     } else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_L1)){
-      gproll.move(74);
+      gproll(127,74);
     } else  if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_B)) {
-      gproll.move(-53);
+      gproll(-53,-127);
     } else {
-      gproll.move(0);
+      gproll(0,0);
     }
     
 
-    //! ARM - L2
-    bool currentL2 = controller.get_digital(pros::E_CONTROLLER_DIGITAL_L2);
-    if (currentL2 && !lastL2) {
-        n++;   
-    }
-    lastL2 = currentL2;
-    if (n % 2 == 0) {
-      arm.set_value(false);
-    } else {
-      arm.set_value(true);       
-    }
-
-    //! INDEXER - DOWN
-    bool currentDown = controller.get_digital(pros::E_CONTROLLER_DIGITAL_DOWN);
-    if (currentDown && !lastDown) {
-        i++;   // tăng trạng thái
-    }
-    lastDown = currentDown;
-    if (i % 2 == 0) {
-     goal.set_value(false);
-     
-    } else {
-     goal.set_value(true);   
-         
-    }
-
-    //! LOAD - RIGHT
-    bool currentRight = controller.get_digital(pros::E_CONTROLLER_DIGITAL_RIGHT);
-    if (currentRight && !lastRight) {
-        ii++;   
-    }
-    lastRight = currentRight;
-    if (ii % 2 == 0) {
-      load.set_value(false);
-    } else {
-      load.set_value(true);       
-    }
-
-    //! DESCORE MID - Y
-    bool currentY = controller.get_digital(pros::E_CONTROLLER_DIGITAL_Y);
-    if (currentY && !lastY) {
-        iiii++;   // tăng trạng thái
-    }
-    lastY = currentY;
-    if (iiii % 2 == 0) {
-     descore.set_value(false);
-     //rolldown.setVelocity(50, percent);
-    } else {
-     descore.set_value(true);  
-     //rolldown.setVelocity(100, percent);         
-    }
+        //* ARM - L2
+        if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_L2)) {
+        toggleArm = !toggleArm;
+        }
+        
+        //* INDEXER - DOWN
+        if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_DOWN)) {
+        toggleIndexer = !toggleIndexer;
+        }
+        
+        //* LOAD - RIGHT
+        if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_RIGHT)) {
+        toggleLoad = !toggleLoad;
+        }
+        
+        //* DESCORE MID - Y
+        if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_Y)) {
+        toggleDescoreMid = !toggleDescoreMid;
+        }
+        
+        
+        descore.set_value(toggleDescoreMid);
+        load.set_value(toggleLoad);
+        goal.set_value(toggleIndexer);
+        arm.set_value(toggleArm);
         
     //! TEST CODE
-	/*if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_UP)) {
-			
-        //controller.print("Error: %f \n", chassis.getError());
-		right_down();
-		
+	if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_UP)) {
+		awp();
+        
 		}
-    } */
+    } 
 
-} }
+} 

@@ -15,8 +15,8 @@
 
 //chasiss
 extern pros::Controller controller;
-extern pros::Motor left_motors;
-extern pros::Motor right_motors; 
+extern pros::MotorGroup leftMotors;
+extern pros::MotorGroup rightMotors;
 
 //sensor
 extern pros::Rotation verticalEnc;
@@ -24,7 +24,8 @@ extern pros::Imu imu;
 extern pros::Optical opti;
 
 //intake
-extern pros::MotorGroup gproll;
+extern pros::Motor downn;
+extern pros::Motor upp;
 
 //digital out
 extern pros::adi::DigitalOut arm;
@@ -34,5 +35,3 @@ extern pros::adi::DigitalOut load;
 extern pros::adi::DigitalOut descore;
 
 extern lemlib::Chassis chassis;
-
-

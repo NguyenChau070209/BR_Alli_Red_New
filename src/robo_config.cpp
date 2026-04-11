@@ -1,4 +1,3 @@
-
 #include "lemlib/chassis/chassis.hpp"
 #include "lemlib/chassis/trackingWheel.hpp"
 #include "pros/imu.hpp"
@@ -12,7 +11,6 @@
 
 #include "main.h"
 #include "auton.hpp"
-#include "control.hpp"
 #include "robo_config.hpp"
 #include "lemlib/api.hpp"
 #include "api.h"
@@ -39,8 +37,8 @@ lemlib::Drivetrain drivetrain(&leftMotors, // left motor group
 
 
 //intake
-  pros::MotorGroup gproll({-17, 18}, pros::MotorGearset::blue);
-
+  pros::Motor downn(-17, pros::MotorGearset::blue);
+  pros::Motor upp(18, pros::MotorGearset::blue);
 // Optical port 10
 pros::Optical opti(10);
 
@@ -124,4 +122,3 @@ pros::adi::DigitalOut intake('G');
 pros::adi::DigitalOut goal('E');
 pros::adi::DigitalOut load('D');
 pros::adi::DigitalOut descore('H');
-
