@@ -279,35 +279,36 @@ pros::delay(500);
         //* LONG GOAL //
 //checkcolor = true;
 
-chassis.moveToPoint(-20,-45, 1000, {false, 60, 0}); 
+chassis.moveToPoint(-20,-45, 1000, {false, 90, 50}); 
 loadd(false, 50);
 chassis.waitUntilDone();
 arm.set_value(false);  
-pros::delay(800);
-armm(true, 400);
+//pros::delay(800);
+driveFortime(-100, 800, 270, 1.5);
+//armm(true, 400);
 
         //* CUM 3 BLOCKS //
 
+
 chassis.moveToPose(-23, -21, 30, 1500, {.horizontalDrift = 2, .lead = 0.1, .maxSpeed = 120, .minSpeed = 0 }, true);
-//loadd(true, 1100);
-//chassis.turnToPoint(-11, -11,400);
-//pros::delay(300);
-chassis.moveToPoint(-12, -7, 900);
-gproll(0,0);
+arm.set_value(true);
+chassis.moveToPoint(-12, -7, 800);
+//gproll(0,0);
 //chassis.moveToPose(-8, -8, 30, 1000, {.forwards = true,  .lead = 0, .maxSpeed = 60, .minSpeed = 20}, true);
 //loadd(false, 50);
 intakee(false, 1000);
 chassis.waitUntilDone();
-gproll(80,127);
+gproll(70,127);
 pros::delay(1200);
+chassis.setPose(-7, -7, chassis.getPose().theta);
 
 
        //* DESCORE //
-chassis.moveToPose(-36, -40, 90, 1500, {.forwards= false,.horizontalDrift = 2, .lead = 0.1, .maxSpeed = 120, .minSpeed = 40 });
+chassis.moveToPose(-35, -40, 90, 1700, {.forwards= false,.horizontalDrift = 2, .lead = 0.1, .maxSpeed = 120, .minSpeed = 40 });
 gproll(0,0);
 armm(false, 800);
-chassis.moveToPose(-15, -38, 88, 1800, {.forwards = true, .lead = 0, .maxSpeed = 120, .minSpeed = 40 });
-chassis.turnToHeading(60, 700, {.maxSpeed=100, .minSpeed=40});
+chassis.moveToPose(-10, -38, 88, 1800, {.forwards = true, .lead = 0, .maxSpeed = 120, .minSpeed = 40 });
+chassis.turnToHeading(60, 700, {.maxSpeed=100, .minSpeed=0});
 
 pros::delay(5000);
 
@@ -326,48 +327,55 @@ gproll(-127,-127);
 chassis.moveToPoint(-46, 6, 800, {true, 100, 30});
 
     //*  LOAD 1 //
-chassis.moveToPose(-46, -48, 0, 1500, {false, 2, 0, 100, 30});
+chassis.moveToPose(-46, -43, 0, 1300, {false, 2, 0, 100, 30});
 loadd(true, 1100);
 //chassis.moveToPose(-70, -47.3, 270, 1900, {true, 2, 0, 100, 50}); //load
-chassis.moveToPose(-67.5, -46, 270, 1450, {.horizontalDrift = 2, .lead = 0, .maxSpeed=80, .minSpeed=40, });
+//chassis.moveToPose(-67.5, -46, 270, 1450, {.horizontalDrift = 2, .lead = 0, .maxSpeed=80, .minSpeed=40, });
+chassis.turnToHeading(270, 400);
+chassis.moveToPoint(-62.9, -45, 1100, {true, 50, 0});
 
 pros::delay(500);
 
     //* LONG GOAL //
-chassis.moveToPoint(-20,-49, 900, {false, 100, 0}); 
+chassis.moveToPoint(-15,-49, 1050, {false, 110, 0}); 
 chassis.waitUntilDone();
 load.set_value(false);
 arm.set_value(false);  
-pros::delay(500);
-armm(true, 400);
+//pros::delay(500);
+driveFortime(-100, 700, 270, 1.5);
+//armm(true, 400);
 
     //* CUM 3_1  //
 chassis.moveToPose(-24, -22, 5, 1300, {.horizontalDrift = 2, .lead = 0.1, .maxSpeed = 120, .minSpeed = 0 }, true);
-loadd(true, 1100);
+pros::delay(300);
+arm.set_value(true);
+loadd(true, 800);
 load.set_value(false);
-chassis.turnToHeading(-3, 300);
+chassis.turnToHeading(-3, 250);
 
     //* CUM 3_2  //
-chassis.moveToPose(-24, 21, 355, 1300, {.horizontalDrift = 2, .lead = 0, .maxSpeed = 120, .minSpeed = 50 }, true);
+chassis.moveToPose(-24, 21, 355, 1300, {.horizontalDrift = 2, .lead = 0, .maxSpeed = 120, .minSpeed = 70 }, true);
 loadd(true, 900);
 
     //* LONG GOAL 2 //
-chassis.moveToPose(-45, 49, 270, 1950, {.horizontalDrift = 2, .lead = 0, .maxSpeed = 127, .minSpeed = 15 }, true);
-chassis.moveToPose(-30, 48.3, 270, 700, {false, 2, 0, 120, 70});
+chassis.moveToPose(-45, 45.3, 270, 1500, {.horizontalDrift = 2, .lead = 0, .maxSpeed = 127, .minSpeed = 50 }, true);
+chassis.moveToPose(-30, 46, 270, 700, {false, 2, 0, 120, 70});
 chassis.waitUntilDone();
 arm.set_value(false);  
-pros::delay(700);
+//pros::delay(700);
+driveFortime(-100, 800, 270, 1.5);
 armm(true, 400);
 chassis.setPose(-27, 46, chassis.getPose().theta);
 
     //* LOAD 2 //
-chassis.moveToPose(-64, 46, 270, 1340, {true, 2, 0, 70, 0});
+chassis.moveToPose(-62.9, 46, 270, 1395, {true, 2, 0, 70, 0});
 pros::delay(200);
 chassis.moveToPoint(-45, 46, 400, {false, 100, 0});
 
     //* MID GOAL //
 chassis.moveToPose(-12, 6, 325, 1200, {.forwards = false,  .lead = 0, .maxSpeed = 90, .minSpeed = 20}, true);\
 chassis.waitUntilDone();
+gproll(-127, -70);
 goal.set_value(false);
 pros::delay(5000);
 

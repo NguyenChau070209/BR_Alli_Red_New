@@ -231,7 +231,7 @@ void opcontrol() {
         
     //! TEST CODE
 	if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_UP)) {
-		awp();
+		right_down();
         
 		}
     } 

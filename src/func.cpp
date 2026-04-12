@@ -45,7 +45,6 @@ void intakee(bool mode, int time){
 
 bool checkcolor = true;
 void colorTask() {
-    pros::delay(1700); // chờ 1.7s trước
     opti.set_led_pwm(100);
     opti.set_integration_time(50);
     
