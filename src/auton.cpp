@@ -265,7 +265,7 @@ chassis.setBrakeMode(pros::E_MOTOR_BRAKE_HOLD);
 void right_down(){
 
 pre_auton_piston(true, true, true);
-pros::Task color_checker(colorTask);
+//pros::Task color_checker(colorTask);
 chassis.setPose(-46,-15,180);
 
 gproll(-127,-127);
@@ -291,6 +291,7 @@ driveFortime(-100, 800, 270, 1.5);
 
 
 chassis.moveToPose(-23, -21, 30, 1500, {.horizontalDrift = 2, .lead = 0.1, .maxSpeed = 120, .minSpeed = 0 }, true);
+pros::delay(400);
 arm.set_value(true);
 chassis.moveToPoint(-12, -7, 800);
 //gproll(0,0);
@@ -304,10 +305,10 @@ chassis.setPose(-7, -7, chassis.getPose().theta);
 
 
        //* DESCORE //
-chassis.moveToPose(-35, -40, 90, 1700, {.forwards= false,.horizontalDrift = 2, .lead = 0.1, .maxSpeed = 120, .minSpeed = 40 });
+chassis.moveToPose(-35, -39, 90, 1700, {.forwards= false,.horizontalDrift = 2, .lead = 0.1, .maxSpeed = 120, .minSpeed = 40 });
 gproll(0,0);
 armm(false, 800);
-chassis.moveToPose(-10, -38, 88, 1800, {.forwards = true, .lead = 0, .maxSpeed = 120, .minSpeed = 40 });
+chassis.moveToPose(-5, -37, 90, 1800, {.forwards = true, .lead = 0, .maxSpeed = 120, .minSpeed = 50 });
 chassis.turnToHeading(60, 700, {.maxSpeed=100, .minSpeed=0});
 
 pros::delay(5000);
