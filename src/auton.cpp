@@ -34,19 +34,26 @@ chassis.setPose(-50,10,90);
     //*   CUM 3 BLOCKS   *//
 
 gproll(-127,-127);
-chassis.turnToPoint(-25, 22, 700); //* remove turn
+/*chassis.turnToPoint(-25, 22, 700); //* remove turn
 chassis.moveToPoint(-23, 22, 700, {true}, true);   
-loadd(true, 500);
+loadd(true, 500);*/
+
+
+chassis.moveToPose(-21, 22, 100, 1200, {true, 2, 0.05 , 100, 20}, true);
+loadd(true, 850);
 
 
 
     //*   CUM 2 BLOCKS   *//
 
-chassis.moveToPose(-10, 50, 15 , 900, {.lead =0.1, .maxSpeed=50, .minSpeed = 0}, true);    
+chassis.moveToPose(-9, 36, 350 , 600, {.lead =0.1, .maxSpeed=80, .minSpeed = 0}, true);
+loadd(false, 70);   
 
-pros::delay(200);
-load.set_value(false); //load
-pros::delay(650);
+chassis.moveToPose(-7, 50, 0 , 600, {.lead =0, .maxSpeed=80, .minSpeed = 0}, true);    
+
+//pros::delay(90);
+//load.set_value(false); //load
+pros::delay(550);
 load.set_value(true); //load
 pros::delay(500);
 chassis.waitUntilDone();
@@ -54,14 +61,14 @@ chassis.waitUntilDone();
       //* LOAD //
 
 chassis.moveToPoint(-18, 26, 700, {false, 100, 0}); 
-chassis.moveToPose(-75, 45, 270, 2800, {.forwards =true, .lead = 0.2, .maxSpeed = 120, .minSpeed=60 }); 
+chassis.moveToPose(-74, 43, 270, 2800, {.forwards =true, .lead = 0.2, .maxSpeed = 120, .minSpeed=60 }); 
 pros::delay(300);
 
 
     //*   LONG GOAL //
 //checkcolor = true;
 
-chassis.moveToPoint(-28,45, 1400, {false, 70}); 
+chassis.moveToPoint(-28,44, 1400, {false, 100}); 
 //pros::delay(200);
 chassis.waitUntilDone();
 arm.set_value(false);  
@@ -69,13 +76,13 @@ load.set_value(false);
 pros::delay(2000);
 gproll(0,0);
 
-chassis.moveToPoint(-38, 45, 500, {true}, true);
+chassis.moveToPoint(-38, 44, 500, {true}, true);
 armm(true, 20);
-chassis.moveToPoint(-28, 45, 500, {false});
+chassis.moveToPoint(-28, 44, 500, {false});
 chassis.setBrakeMode(pros::E_MOTOR_BRAKE_HOLD);
 
 
- 
+
 
 }
 
@@ -108,8 +115,9 @@ chassis.setPose(-30, 42, chassis.getPose().theta);
 
         //* CUM 3 BLOCKS //
 
-chassis.moveToPose(-22, 21, 155, 1200, {.horizontalDrift = 2, .lead = 0.1, .maxSpeed = 120, .minSpeed = 0 }, true);
-loadd(true, 800);
+chassis.moveToPose(-21, 22, 135, 1500, {true, 2, 0.1, 100, 50}, true);
+
+/*loadd(true, 800);
 chassis.turnToPoint(-27, 30,400);
 chassis.moveToPose(-6, 5, 305, 1100, {.forwards = false,  .lead = 0, .maxSpeed = 60, .minSpeed = 20}, true);
 goall(false, 1200);
@@ -121,7 +129,7 @@ chassis.moveToPose(-33, 41, 315, 1500, {.horizontalDrift = 2, .lead = 0.1, .maxS
 gproll(0,0);
 armm(false, 800);
 chassis.moveToPose(-8, 39, 270, 1800, {.forwards = false, .lead = 0, .maxSpeed = 70, .minSpeed = 0 });
-//chassis.moveToPose(-12, 39, 300, 1800, {.forwards = true, .lead = 0, .maxSpeed = 70, .minSpeed = 0 });
+//chassis.moveToPose(-12, 39, 300, 1800, {.forwards = true, .lead = 0, .maxSpeed = 70, .minSpeed = 0 }); */
 
 pros::delay(5000);
 
@@ -139,30 +147,37 @@ chassis.setPose(-50,10,90);
 
     //* CUM 3 BLOCKS  //
 gproll(-127,-127);
+
+/*
 chassis.turnToPoint(-24, 22, 700);
 chassis.moveToPoint(-23, 22, 700);                                                    
-loadd(true, 500);
+loadd(true, 500); */
+
+chassis.moveToPose(-21, 22, 100, 1200, {true, 2, 0.05 , 100, 20}, true);
+
+loadd(true, 850);
 
     //*  LOAD  // 
-chassis.moveToPose(-78,42, 270, 2400, {true, 2, 0.1, 120, 50} );
+chassis.moveToPose(-75,42, 270, 2400, {true, 2, 0.1, 120, 50} );
 pros::delay(500);
 
     //* LONG GOAL  //
 //checkcolor = true;
 
-chassis.moveToPoint(-28,43.5, 1200, {false, 70}); 
+chassis.moveToPoint(-28,43, 1200, {false, 100}); 
 pros::delay(200);
 chassis.waitUntilDone();
 arm.set_value(false);
 load.set_value(false);
 pros::delay(1400);
+chassis.setPose(-28, 43, chassis.getPose().theta);
 
     //*  DESCORE  //
-chassis.moveToPose(-50,32, 280, 1500, {.forwards=true, .maxSpeed = 120, .minSpeed = 40}); 
+chassis.moveToPose(-50,36, 280, 1500, {.forwards=true, .maxSpeed = 120, .minSpeed = 40}); 
 gproll(0,0);
-chassis.moveToPose(-16, 35, 260, 1500, {.forwards=false, .lead=0, .maxSpeed=100, .minSpeed= 40});
+chassis.moveToPose(-17, 39, 270, 1200, {.forwards=false, .lead=0, .maxSpeed=100, .minSpeed= 40});
 //chassis.moveToPose(-17, 35, 290, 1500, {.forwards=true, .lead=0, .maxSpeed=100, .minSpeed= 40});
-chassis.turnToHeading(290, 500);
+chassis.turnToHeading(0, 500);
 chassis.setBrakeMode(pros::E_MOTOR_BRAKE_HOLD);
 
 }

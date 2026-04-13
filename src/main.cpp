@@ -132,7 +132,7 @@ void autonomous() {
         int lastShown = -1;
     //! CONTROLLER CODE CHOOSING
         if (autonSelection != lastShown) {
-        controller.print(0, 0, autonNames[autonSelection]);
+       // controller.print(0, 0, autonNames[autonSelection]);
             lastShown = autonSelection;
         }
 
@@ -166,6 +166,8 @@ void opcontrol() {
     bool toggleLoad = false;
     bool toggleArm = true;
 
+    //lemlib::Pose pose = chassis.getPose();
+
     while (true) {
 
 
@@ -176,10 +178,9 @@ void opcontrol() {
         int rightX = controller.get_analog(pros::E_CONTROLLER_ANALOG_RIGHT_X);
         // move the chassis with curvature drive
         chassis.arcade(leftY, rightX, true, 0.5);
-        // delay to save resources
-        pros::delay(10);
         
-        controller.print(0, 0, "Good luck Driver!");
+        //controller.print(1, 0, "X:%.1f Y:%.1f T:%.1f", chassis.getPose().x, chassis.getPose().y, chassis.getPose().theta);
+        //controller.print(0, 0, "Good luck Driver!");
  
 
 		
@@ -231,9 +232,15 @@ void opcontrol() {
         
     //! TEST CODE
 	if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_UP)) {
-		left_up();
-        
+      
+		left_9blocks();
+        pros::delay(5000);
+
+
 		}
     } 
+    // delay to save resources
+    pros::delay(10);
+        
 
 } 
