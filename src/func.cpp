@@ -111,11 +111,11 @@ void gproll(int down, int up){
 
 
 
-/*
-void reset_y(double coe){
+
+void reset_y(double coe_y){
 
   double theta = chassis.getPose().theta;
-  double d = dis_y.get_distance();
+  double d_y = dis_y.get_distance()/25.4;
   double y;
   double a;
   
@@ -129,26 +129,21 @@ void reset_y(double coe){
       a = theta;
   }
 
-  double dis_y_offset = (d* cos(a*M_PI/180.0)) + 10;
+  double dis_y_offset = ((d_y + 4)* cos(a*M_PI/180.0)) ;
 
-  y = coe*(66 - dis_y_offset);
+  y = coe_y*(66 - dis_y_offset);
 
   chassis.setPose(chassis.getPose().x, y, theta);
+} 
 
-} */
 
+void reset_x(double coe_x){
 
-void odomReset(double coe_x, double coe_y){
   double theta = chassis.getPose().theta;
-  double a;
-
-  double d_x = dis_x.get_distance()/25.4;
-  double d_y = dis_y.get_distance()/25.4;
-
-  double y;
+  double d_x = dis_x.get_distance();
   double x;
-
-  // theta vex 
+  double a;
+  
   if ( 270<= theta && theta <= 359) {
       a = 360 - theta;
   } else if (180 <= theta && theta <= 270) {
@@ -159,15 +154,45 @@ void odomReset(double coe_x, double coe_y){
       a = theta;
   }
 
-  //he so x
-  double dis_x_offset = (d_x* sin(a*M_PI/180.0));
+  double dis_x_offset = (d_x* cos(a*M_PI/180.0)) ;//+ 4.33;
+
   x = coe_x*(66 - dis_x_offset);
 
-  //he so y
-  double dis_y_offset = (d_y* cos(a*M_PI/180.0));
-  y = coe_y*(66 - dis_y_offset);
+  chassis.setPose(x, chassis.getPose().y, theta);
+} 
 
-  chassis.setPose(x, y, theta);
 
-}
+
+/* void odomReset(double coe_x, double coe_y){
+    double theta = chassis.getPose().theta;
+    double a;
+
+    double d_x = dis_x.get_distance()/25.4;
+    double d_y = dis_y.get_distance()/25.4;
+
+    double y;
+    double x;
+
+    // theta vex 
+    if ( 270<= theta && theta <= 359) {
+        a = 360 - theta;
+    } else if (180 <= theta && theta <= 270) {
+        a = theta - 180;
+    } else if (90 <= theta && theta<= 180) {
+        a = 180 - theta;
+    } else if (0<= theta && theta<=90) {
+        a = theta;
+    }
+
+    //he so x
+    double dis_x_offset = (d_x* sin(a*M_PI/180.0))+ 4.33;
+    x = coe_x*(72 - dis_x_offset);
+
+    //he so y
+    double dis_y_offset = (d_y* cos(a*M_PI/180.0)+ 3.9);
+    y = coe_y*(72 - dis_y_offset);
+
+    chassis.setPose(x, y, theta);
+
+    } */
 

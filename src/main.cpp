@@ -110,13 +110,13 @@ void initialize() {
     pros::delay(20);
     controller.rumble(".");
 
-    odom_display_task = new pros::Task([]() {
+  /* odom_display_task = new pros::Task([]() {
         while (true) {
             lemlib::Pose pose = chassis.getPose();
             controller.print(1, 0, "X:%.1f Y:%.1f T:%.1f", pose.x, pose.y, pose.theta);
             pros::delay(50);
-        }
-    });
+        } 
+    }); */
 
 }
 
@@ -192,7 +192,7 @@ void opcontrol() {
         chassis.arcade(leftY, rightX, true, 0.5);
         
         //controller.print(1, 0, "X:%.1f Y:%.1f T:%.1f", chassis.getPose().x, chassis.getPose().y, chassis.getPose().theta);
-        //controller.print(0, 0, "Good luck Driver!");
+        //controller.print(0, 0, "dis: %d, c: %d", dis_x.get_distance(), dis_x.get_confidence());
 
         
 
@@ -250,12 +250,17 @@ void opcontrol() {
       
 		right_9blocks();
         pros::delay(5000);
-
-
 		}
-    } 
+     
+
+    if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_LEFT)) {
+		
+        odomtestt();
+        pros::delay(5000);
+	}
+
     // delay to save resources
     pros::delay(10);
         
 
-} 
+} }

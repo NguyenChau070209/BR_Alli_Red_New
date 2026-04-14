@@ -442,3 +442,27 @@ pros::delay(5000);
 }
 
 
+
+void odomtestt(){
+    
+chassis.setPose(-46,15,0);
+
+//gproll(-127,-127);
+
+        //* LOAD // 
+chassis.moveToPoint(-48, 38, 700);
+//reset_x(-1);
+
+//loadd(true, 300); 
+chassis.moveToPose(-64, 43, 270, 1200, {.horizontalDrift = 2, .lead = 0, .maxSpeed=70, .minSpeed=40, });
+chassis.moveToPoint(-20,44, 1300, {false, 90, 0}); //LOAD
+
+
+//reset_x(-1);
+pros::delay(1000);
+reset_y(1); 
+
+controller.print(1, 0, "X:%.1f Y:%.1f T:%.1f", chassis.getPose().x, chassis.getPose().y, chassis.getPose().theta);
+//odomReset(-1, 1);
+//controller.print(1, 0, "dis y:%.d", dis_y.get_distance());
+}
