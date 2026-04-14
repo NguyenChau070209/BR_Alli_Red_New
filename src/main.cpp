@@ -98,6 +98,8 @@ void on_center_button() {
     else pros::lcd::clear_line(2);
 }
 
+pros::Task* odom_display_task = nullptr;
+
 void initialize() {
     pros::lcd::initialize();
     chassis.calibrate();
@@ -107,6 +109,15 @@ void initialize() {
 
     pros::delay(20);
     controller.rumble(".");
+
+    odom_display_task = new pros::Task([]() {
+        while (true) {
+            lemlib::Pose pose = chassis.getPose();
+            controller.print(1, 0, "X:%.1f Y:%.1f T:%.1f", pose.x, pose.y, pose.theta);
+            pros::delay(50);
+        }
+    });
+
 }
 
 
@@ -168,6 +179,7 @@ void opcontrol() {
 
     //lemlib::Pose pose = chassis.getPose();
 
+
     while (true) {
 
 
@@ -181,6 +193,9 @@ void opcontrol() {
         
         //controller.print(1, 0, "X:%.1f Y:%.1f T:%.1f", chassis.getPose().x, chassis.getPose().y, chassis.getPose().theta);
         //controller.print(0, 0, "Good luck Driver!");
+
+        
+
  
 
 		

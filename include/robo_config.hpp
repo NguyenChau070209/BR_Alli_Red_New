@@ -5,6 +5,7 @@
 #include "lemlib/api.hpp"
 #include "api.h"
 #include "pros/adi.hpp"
+#include "pros/distance.hpp"
 #include "pros/imu.hpp"
 #include "pros/misc.hpp"
 #include "pros/motor_group.hpp"
@@ -12,6 +13,7 @@
 #include "pros/optical.hpp"
 #include "pros/rotation.hpp"
 #include "pros/rtos.h"
+
 
 //chasiss
 extern pros::Controller controller;
@@ -26,6 +28,10 @@ extern pros::Optical opti;
 //intake
 extern pros::Motor downn;
 extern pros::Motor upp;
+
+//distance
+extern pros::Distance dis_x;
+extern pros::Distance dis_y;
 
 //digital out
 extern pros::adi::DigitalOut arm;

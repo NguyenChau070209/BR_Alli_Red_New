@@ -1,5 +1,6 @@
 #include "lemlib/chassis/chassis.hpp"
 #include "lemlib/chassis/trackingWheel.hpp"
+#include "pros/distance.hpp"
 #include "pros/imu.hpp"
 #include "pros/motor_group.hpp"
 #include "pros/motors.hpp"
@@ -44,6 +45,11 @@ pros::Optical opti(10);
 
 // Inertial Sensor on port 19
 pros::Imu imu(19);
+
+
+//distance 
+pros::Distance dis_x(8);
+pros::Distance dis_y(7);
 
 //Rotation on port 20
 pros::Rotation verticalEnc(-20);

@@ -35,3 +35,21 @@ extern void gproll(int down, int up);
 extern void driveFortime(int speed, int ms, float heading, float kP);
 extern int elapsed;
 extern int dt;
+
+
+//distance reset
+extern void reset_y();
+extern double dis_y_offset;
+
+extern void odomReset();
+extern double dis_x_offset;
+
+extern double d_y;
+extern double d_x;
+extern double theta;
+extern double a;
+extern double y;
+extern double x;
+extern double coe_y;
+extern double coe_x;
+
