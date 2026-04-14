@@ -233,7 +233,7 @@ void opcontrol() {
     //! TEST CODE
 	if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_UP)) {
       
-		left_up();
+		right_9blocks();
         pros::delay(5000);
 
 

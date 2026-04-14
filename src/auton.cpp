@@ -213,10 +213,14 @@ loadd(true, 850);
 
     //*   CUM 2 BLOCKS   *// quá vạch
 
-chassis.moveToPose(-8, -50, 190 , 900, {.lead =0.1, .maxSpeed=50, .minSpeed = 0}, true);    
-pros::delay(200);
-load.set_value(false); //load
-pros::delay(650);
+chassis.moveToPose(-10, -36, 190 , 600, {.lead =0.1, .maxSpeed=90, .minSpeed = 0}, true);
+loadd(false, 70);   
+
+chassis.moveToPose(-6, -53, 185 , 600, {.lead =0, .maxSpeed=90, .minSpeed = 0}, true);    
+
+//pros::delay(90);
+//load.set_value(false); //load
+pros::delay(550);   
 load.set_value(true); //load
 pros::delay(500);
 chassis.waitUntilDone();
@@ -224,23 +228,25 @@ chassis.waitUntilDone();
       //* LOAD // skibidi load
 
 chassis.moveToPoint(-18, -24, 700, {false, 100, 0}); 
-chassis.moveToPose(-71, -50, 270, 2300, {.forwards =true, .lead = 0.2, .maxSpeed = 120, .minSpeed=10 }); 
+chassis.moveToPose(-70.5, -50, 270, 2300, {.forwards =true, .lead = 0.2, .maxSpeed = 80, .minSpeed=10 }); 
 pros::delay(300);
 
 
     //*   LONG GOAL //
 //checkcolor = true;
 
-chassis.moveToPoint(-23,-49, 1400, {false, 100}); 
+chassis.moveToPoint(-23,-50.5, 1400, {false, 100, 30}); 
 //pros::delay(200);
 chassis.waitUntilDone();
 arm.set_value(false);  
+//pros::delay(2000);
+driveFortime(-100, 2100, 270, 1.5);
 
-pros::delay(2000);
-chassis.moveToPoint(-38, -48, 500, {true}, true);
+
+chassis.moveToPoint(-38, -50, 500, {true}, true);
 gproll(0,0);
 armm(true, 20);
-chassis.moveToPoint(-28, -48, 500, {false});
+chassis.moveToPoint(-28, -50, 500, {false, 100,70});
 chassis.setBrakeMode(pros::E_MOTOR_BRAKE_HOLD);
 
 }
