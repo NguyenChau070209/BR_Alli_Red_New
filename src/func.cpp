@@ -44,21 +44,21 @@ void intakee(bool mode, int time){
 }
 
 
-
 bool checkcolor = true;
 void colorTask() {
-    opti.set_led_pwm(100);
-    opti.set_integration_time(50);
+  opti.set_led_pwm(100);
+  opti.set_integration_time(50); // đặt 1 lần ở đây
+ 
+   while (checkcolor) {
+      double hue = opti.get_hue();
+      if (205< hue && hue < 220) {
+        gproll(127, 127);
+        pros::delay(1000);
+        gproll(-127, -127);
+      }
     
-    while (checkcolor) {
-        double hue = opti.get_hue();
-        if (hue > 205 && hue < 220) {
-            gproll(127, 127);
-            pros::delay(1000);
-            gproll(-127, -127);
-        }
-        pros::delay(3);
-    }
+    pros::delay(3);
+  } 
 }
 
 
@@ -145,71 +145,7 @@ void reset_x(double coe_x){
   
 } */
 
-/*
-void reset_y(double coe_y) { // wall_y truyền vào là 72 hoặc -72
-    double theta = chassis.getPose().theta;
-    double d_y = dis_y.get_distance() / 25.4;
-    //double offset_physical = 4.0; 
 
-    // Khoảng cách hình chiếu dọc
-    double dis_y = (d_y + 4) * fabs(sin(theta * M_PI / 180.0));
-
-    double final_y;
-    if (coe_y > 0) { // Nếu reset theo tường trên (Y = 72)
-        final_y = 72.0 - dis_y;
-    } else { // Nếu reset theo tường dưới (Y = -72)
-        final_y = -72.0 + dis_y;
-    }
-
-    chassis.setPose(chassis.getPose().x, final_y, theta);
-}
-
-void reset_x(double coe_x) { // wall_x truyền vào là 72 hoặc -72
-    double theta = chassis.getPose().theta;
-    double d_x = dis_x.get_distance() / 25.4;
-    //double offset_physical = 4.33;
-
-    // QUAN TRỌNG: Trục X phải dùng SIN nếu 0 độ là hướng lên trên (Y+)
-    // Hoặc nếu cảm biến X của bạn lắp vuông góc với Y
-    double dis_x = (d_x + 4.33) * fabs(cos(theta * M_PI / 180.0)); 
-    // ^ Lưu ý: Nếu bot đứng 0 độ mà X đo vào tường bên hông, phải dùng fabs(sin(theta...))
-
-    double final_x;
-    if (coe_x > 0) {
-        final_x = 72.0 - dis_x;
-    } else {
-        final_x = -72.0 + dis_x;
-    }
-
-    chassis.setPose(final_x, chassis.getPose().y, theta);
-} */
-
-
-/*
- void odomReset(double coe_x, double coe_y){
-    double theta = chassis.getPose().theta;
-    double a = theta;
-
-    double d_x = dis_x.get_distance()/25.4;
-    double d_y = dis_y.get_distance()/25.4;
-
-    double y;
-    double x;
-    
-
-    //he so x
-    double dis_x_offset = ((d_x + 4.33)* fabs(sin(a*M_PI/180.0)));
-    x = coe_x*(70 - dis_x_offset);
-
-    //he so y
-    double dis_y_offset = ((d_y+4)* fabs(sin(a*M_PI/180.0)));
-    y = coe_y*(70 - dis_y_offset);
-    chassis.waitUntilDone();
-    chassis.setPose(x, y, theta);
-
-    controller.print(1, 0, "X:%.1f Y:%.1f T:%.1f", chassis.getPose().x, chassis.getPose().y, chassis.getPose().theta);
-
-    } */
 
 void odomReset(){
     
