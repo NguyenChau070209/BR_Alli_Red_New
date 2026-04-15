@@ -38,11 +38,12 @@ extern int dt;
 
 
 //distance reset
-extern void reset_y(double coe_y);
+//extern void reset_y(double coe_y);
 extern double dis_y_offset;
 
 //extern void odomReset(double coe_x, double coe_y);
-extern void reset_x(double coe_x);
+extern void odomReset();
+//extern void reset_x(double coe_x);
 extern double dis_x_offset;
 
 extern double d_y;
