@@ -248,7 +248,7 @@ void opcontrol() {
     //! TEST CODE
 	if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_UP)) {
       
-		left_7blocks();
+		awp();
         pros::delay(5000);
 		}
      

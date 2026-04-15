@@ -53,7 +53,7 @@ void colorTask() {
       double hue = opti.get_hue();
       if (205< hue && hue < 220) {
         gproll(127, 127);
-        pros::delay(1000);
+        pros::delay(1500);
         gproll(-127, -127);
       }
     
