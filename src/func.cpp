@@ -11,6 +11,7 @@
 
 #include "main.h"
 #include "auton.hpp"
+#include "pros/rtos.hpp"
 #include "robo_config.hpp"
 #include "lemlib/api.hpp"
 #include "api.h"
@@ -57,7 +58,7 @@ void colorTask() {
         gproll(-127, -127);
       }
     
-    pros::delay(3);
+    pros::delay(10);
   } 
 }
 
@@ -144,30 +145,63 @@ void reset_x(double coe_x){
   chassis.setPose(x, chassis.getPose().y, theta);
   
 } */
+  
 
-
-
-void odomReset(){
+void leftReset(){
     
     double theta = chassis.getPose().theta;
     double a = theta;
 
     double d_x = dis_x.get_distance()/25.4;
-    double d_y = dis_y.get_distance()/25.4;
+    double d_yl = dis_yl.get_distance()/25.4;
+
+
+    double dis_x_offset = ((d_x+4.33) * fabs(sin(a * M_PI / 180.0)));
+    double dis_yl_offset = ((d_yl + 4) * fabs(sin(a * M_PI / 180.0)));
+
+    // tự xác định coe dựa vào tọa độ hiện tại
+    double coe_x = (chassis.getPose().x >= 0) ? 1 : -1;
+    double coe_yl = (chassis.getPose().y >= 0) ? 1 : -1;
+
+    double x = coe_x * (70 - dis_x_offset);
+    double yl = coe_yl * (70 - dis_yl_offset);
+
+    chassis.setPose(x, yl, theta);
+    controller.print(1, 0, "X:%.1f Y:%.1f T:%.1f", chassis.getPose().x, chassis.getPose().y, chassis.getPose().theta);
+
+    pros::delay(100);
+
+}
+
+
+
+
+
+
+void rightReset(){
+    
+    double theta = chassis.getPose().theta;
+    double a = theta;
+
+    double d_x = dis_x.get_distance()/25.4;
+    double d_yr = dis_yr.get_distance()/25.4;
 
     //controller.print(0, 0, "dx:%.1f dy:%.1f", d_x, d_y);
     //pros::delay(2000); // đợi 2s để đọc kịp
 
-    double dis_x_offset = ((d_x+4.33) * fabs(sin(a * M_PI / 180.0)));
-    double dis_y_offset = ((d_y + 4) * fabs(sin(a * M_PI / 180.0)));
+    double dis_x_offset = ((d_x + 4.33) * fabs(sin(a * M_PI / 180.0)));
+    double dis_yr_offset = ((d_yr + 4) * fabs(sin(a * M_PI / 180.0)));
 
     // tự xác định coe dựa vào tọa độ hiện tại
     double coe_x = (chassis.getPose().x >= 0) ? 1 : -1;
-    double coe_y = (chassis.getPose().y >= 0) ? 1 : -1;
+    double coe_yr = (chassis.getPose().y >= 0) ? 1 : -1;
 
     double x = coe_x * (70 - dis_x_offset);
-    double y = coe_y * (70 - dis_y_offset);
+    double yr = coe_yr * (70 - dis_yr_offset);
 
-    chassis.setPose(x, y, theta);
+    chassis.setPose(x, yr, theta);
     controller.print(1, 0, "X:%.1f Y:%.1f T:%.1f", chassis.getPose().x, chassis.getPose().y, chassis.getPose().theta);
+
+    pros::delay(100);
+
 }

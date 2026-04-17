@@ -31,7 +31,8 @@ extern pros::Motor upp;
 
 //distance
 extern pros::Distance dis_x;
-extern pros::Distance dis_y;
+extern pros::Distance dis_yr;
+extern pros::Distance dis_yl;
 
 //digital out
 extern pros::adi::DigitalOut arm;

@@ -248,14 +248,14 @@ void opcontrol() {
     //! TEST CODE
 	if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_UP)) {
       
-		awp();
+		autonomous();
         pros::delay(5000);
 		}
      
 
     if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_LEFT)) {
 		
-        odomtestt();
+        //odomtestt();
         pros::delay(5000);
 	}
 

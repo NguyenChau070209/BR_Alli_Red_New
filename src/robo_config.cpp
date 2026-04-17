@@ -49,7 +49,8 @@ pros::Imu imu(19);
 
 //distance 
 pros::Distance dis_x(8);
-pros::Distance dis_y(7);
+pros::Distance dis_yl(7);
+pros::Distance dis_yr(9);
 
 //Rotation on port 20
 pros::Rotation verticalEnc(-20);
