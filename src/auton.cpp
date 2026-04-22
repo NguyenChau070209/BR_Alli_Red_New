@@ -24,7 +24,6 @@ void pid_test(){}
 
 
 
-
 void left_9blocks(){
 
 pre_auton_piston(true, true, true);
@@ -90,6 +89,8 @@ armm(true, 50);
 chassis.moveToPoint(-28, chassis.getPose().y, 500, {false, 120, 70});
 //driveFortime(-100, 500, 270, 1.5);
 chassis.setBrakeMode(pros::E_MOTOR_BRAKE_HOLD);
+pros::delay(4300);
+chassis.setBrakeMode(pros::E_MOTOR_BRAKE_COAST);
 
 
 
@@ -121,7 +122,7 @@ chassis.moveToPose(-60, 42.2, 270, 1900, {.forwards =true, .lead = 0.2, .maxSpee
 chassis.waitUntilDone();
 rightReset();
 
-chassis.moveToPose(-70, chassis.getPose().y, 270, 900, {.horizontalDrift = 2, .lead = 0, .maxSpeed=100, .minSpeed=50, });
+chassis.moveToPose(-70, chassis.getPose().y, 270, 900, {.horizontalDrift = 2, .lead = 0, .maxSpeed=100, .minSpeed=65, });
 pros::delay(200);
     //* LONG GOAL  //
 //checkcolor = true;
@@ -138,12 +139,14 @@ chassis.waitUntilDone();
 rightReset();
 
     //*  DESCORE  //
-chassis.moveToPose(-50,37, 260, 1500, {.forwards=true, .maxSpeed = 120, .minSpeed = 40}); 
+chassis.moveToPose(-50,37, 270, 1500, {.forwards=true, .maxSpeed = 120, .minSpeed = 40}); 
 gproll(0,0);
 chassis.moveToPose(-12, 41.5, 280, 1200, {.forwards=false, .lead=0, .maxSpeed=100, .minSpeed= 40});
 //chassis.moveToPose(-17, 35, 290, 1500, {.forwards=true, .lead=0, .maxSpeed=100, .minSpeed= 40});
 chassis.turnToHeading(0, 500);
 chassis.setBrakeMode(pros::E_MOTOR_BRAKE_HOLD);
+pros::delay(4300);
+chassis.setBrakeMode(pros::E_MOTOR_BRAKE_COAST);
 
 }
 
@@ -189,8 +192,13 @@ chassis.moveToPoint(-40, chassis.getPose().y, 600, {true, 90, 0});
 chassis.moveToPose(-24, 21, 180, 1500, {true, 2, 0.1, 80, 20}, true);
 
 loadd(true, 1200);
-chassis.moveToPose(-14, 3, 315, 1300, {false, 2 ,0, 100, 0});
+
+chassis.moveToPose(-10, 7, 315, 1300, {false, 2 ,0, 100, 0});
 //goall(false, 1200);
+
+/*chassis.turnToHeading(310, 500);
+chassis.moveToPoint(-8, 14, 1000, {false, 90, 40});*/
+
 chassis.waitUntilDone();
 goal.set_value(false);
 pros::delay(500);
@@ -204,8 +212,8 @@ chassis.moveToPose(-13, 39, 270, 1800, {.forwards = false, .lead = 0, .maxSpeed 
 //chassis.moveToPose(-12, 39, 300, 1800, {.forwards = true, .lead = 0, .maxSpeed = 70, .minSpeed = 0 }); 
 chassis.turnToHeading(0, 500);
 chassis.setBrakeMode(pros::E_MOTOR_BRAKE_HOLD);
-
-pros::delay(5000);
+pros::delay(4300);
+chassis.setBrakeMode(pros::E_MOTOR_BRAKE_COAST);
 
 
 
@@ -276,6 +284,8 @@ armm(true, 50);
 chassis.moveToPoint(-28, chassis.getPose().y, 500, {false, 120, 90}); 
 //driveFortime(-100, 500, 270, 1.5);
 chassis.setBrakeMode(pros::E_MOTOR_BRAKE_HOLD);
+pros::delay(4300);
+chassis.setBrakeMode(pros::E_MOTOR_BRAKE_COAST);
 
 }
 
@@ -300,7 +310,7 @@ chassis.moveToPose(-60, -44.5, 270, 2200, {.forwards =true, .lead = 0.2, .maxSpe
 chassis.waitUntilDone();
 leftReset();
 
-chassis.moveToPose(-66, chassis.getPose().y, 270, 1000, {.horizontalDrift = 2, .lead = 0, .maxSpeed=70, .minSpeed=40, });
+chassis.moveToPose(-66.8, chassis.getPose().y, 270, 1000, {.horizontalDrift = 2, .lead = 0, .maxSpeed=70, .minSpeed=40, });
 pros::delay(500);
 
     //* LONG GOAL  //
@@ -324,7 +334,8 @@ chassis.moveToPose(-10, -65, 270, 1500, {.forwards =false, .lead = 0, .maxSpeed 
 chassis.turnToHeading(0, 500);
 chassis.setBrakeMode(pros::E_MOTOR_BRAKE_HOLD);
 
-pros::delay(5000);
+pros::delay(4300);
+chassis.setBrakeMode(pros::E_MOTOR_BRAKE_COAST);
 
 }
 
@@ -362,7 +373,7 @@ leftReset();
 
         //* CUM 3 BLOCKS //
 
-chassis.moveToPose(-23, -21, 30, 1500, {.horizontalDrift = 2, .lead = 0.1, .maxSpeed = 120, .minSpeed = 0 }, true);
+chassis.moveToPose(-24, -22, 30, 1500, {.horizontalDrift = 2, .lead = 0.1, .maxSpeed = 120, .minSpeed = 0 }, true);
 
 pros::delay(500);
 
@@ -389,15 +400,16 @@ gproll(0,0);
 //chassis.moveToPose(-5, -40, 95, 1800, {.forwards = true, .lead = 0, .maxSpeed = 120, .minSpeed = 70 });
 chassis.turnToHeading(93, 500);
 arm.set_value(false);
-chassis.moveToPoint(-19, -43, 1200, {true, 100, 50});
+chassis.moveToPoint(-19, -44, 1200, {true, 100, 50});
 //driveFortime(80, 1000, 88, 1.5);
 chassis.turnToHeading(45, 500);
 
 pros::delay(5000);
-
+chassis.setBrakeMode(pros::E_MOTOR_BRAKE_COAST);
 
 
 }
+
 
 void awp(){
 

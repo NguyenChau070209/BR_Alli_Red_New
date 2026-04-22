@@ -128,11 +128,13 @@ void disabled() {
 
 void competition_initialize() {
     int lastShown = -1;
+    chassis.setBrakeMode(pros::E_MOTOR_BRAKE_COAST);
     //! CONTROLLER CODE CHOOSING
         if (autonSelection != lastShown) {
         //controller.print(0, 0, autonNames[autonSelection]);
             lastShown = autonSelection;
         }
+    chassis.setBrakeMode(pros::E_MOTOR_BRAKE_COAST);
 
 }
 
@@ -159,6 +161,7 @@ void autonomous() {
         case 7: ;     break;
         default: break;
     }
+    chassis.setBrakeMode(pros::E_MOTOR_BRAKE_COAST);
 
 
 }
@@ -176,6 +179,7 @@ void opcontrol() {
     bool toggleIndexer = true;
     bool toggleLoad = false;
     bool toggleArm = true;
+    bool toggleIntake = true;
 
     //lemlib::Pose pose = chassis.getPose();
 
@@ -212,12 +216,17 @@ void opcontrol() {
       gproll(127,127);
     } else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_L1)){
       gproll(127,74);
-    } else  if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_B)) {
-      gproll(-53,-127);
-    } else {
+    }// else  if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_B)) {
+      //gproll(-53,-127);
+      //toggleIntake =!toggleIntake;}
+     else {
       gproll(0,0);
     }
     
+        //INTAKE - B
+        if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_B)) {
+        toggleIntake =!toggleIntake;
+        }
 
         //* ARM - L2
         if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_L2)) {
@@ -244,6 +253,7 @@ void opcontrol() {
         load.set_value(toggleLoad);
         goal.set_value(toggleIndexer);
         arm.set_value(toggleArm);
+        intake.set_value(toggleIntake);
         
     //! TEST CODE
 	if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_UP)) {
