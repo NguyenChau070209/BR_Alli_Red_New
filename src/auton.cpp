@@ -24,6 +24,7 @@ void pid_test(){}
 
 
 
+
 void left_9blocks(){
 
 pre_auton_piston(true, true, true);
@@ -139,7 +140,7 @@ rightReset();
     //*  DESCORE  //
 chassis.moveToPose(-50,37, 260, 1500, {.forwards=true, .maxSpeed = 120, .minSpeed = 40}); 
 gproll(0,0);
-chassis.moveToPose(-12, 41.5, 270, 1200, {.forwards=false, .lead=0, .maxSpeed=100, .minSpeed= 40});
+chassis.moveToPose(-12, 41.5, 280, 1200, {.forwards=false, .lead=0, .maxSpeed=100, .minSpeed= 40});
 //chassis.moveToPose(-17, 35, 290, 1500, {.forwards=true, .lead=0, .maxSpeed=100, .minSpeed= 40});
 chassis.turnToHeading(0, 500);
 chassis.setBrakeMode(pros::E_MOTOR_BRAKE_HOLD);
@@ -188,7 +189,7 @@ chassis.moveToPoint(-40, chassis.getPose().y, 600, {true, 90, 0});
 chassis.moveToPose(-24, 21, 180, 1500, {true, 2, 0.1, 80, 20}, true);
 
 loadd(true, 1200);
-chassis.moveToPose(-10, 5, 315, 1300, {false, 2 ,0, 100, 0});
+chassis.moveToPose(-14, 3, 315, 1300, {false, 2 ,0, 100, 0});
 //goall(false, 1200);
 chassis.waitUntilDone();
 goal.set_value(false);
@@ -318,7 +319,7 @@ leftReset();
     //*  DESCORE  //
 chassis.moveToPose(-49, -67, 265, 1500, {true, 2, 0.1, 120, 40});
 gproll(0,0);
-chassis.moveToPose(-10, -64, 270, 1500, {.forwards =false, .lead = 0, .maxSpeed = 100, .minSpeed=40});
+chassis.moveToPose(-10, -65, 270, 1500, {.forwards =false, .lead = 0, .maxSpeed = 100, .minSpeed=40});
 
 chassis.turnToHeading(0, 500);
 chassis.setBrakeMode(pros::E_MOTOR_BRAKE_HOLD);
@@ -393,6 +394,8 @@ chassis.moveToPoint(-19, -43, 1200, {true, 100, 50});
 chassis.turnToHeading(45, 500);
 
 pros::delay(5000);
+
+
 
 }
 
